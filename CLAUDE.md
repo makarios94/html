@@ -13,6 +13,7 @@ Each AssetLink document lives on **its own private web page**. One index page li
 | Content Topics & Questions | https://claude.ai/artifact/WCv4Ytb3AY7jxKPMLp66WV |
 | Content Plan | https://claude.ai/artifact/H71fqXA6rhytSxXR5BNbu4 |
 | End-of-Year Content Plan: 2026 in Review (editable doc) | https://claude.ai/artifact/S7wxktGryf1rac1jE9xQkX |
+| 2026 in Review Series: Design Notes (editable doc, marketing, Canva) | https://claude.ai/artifact/AcwzorJXRT68XWqjWmpuJp |
 | Content Calendar (for the CEO, no design notes) | https://claude.ai/artifact/2WitdQLq8NjnLFPTgJYey3 |
 | Content Calendar with Design Notes (marketing, Canva) | https://claude.ai/artifact/Taf69BBPkMRDJUwFrjRavi |
 | Positioning & Messaging (v2, outdated) | https://claude.ai/artifact/EtYAweS3DvAYNVNPjQsQu3 |
