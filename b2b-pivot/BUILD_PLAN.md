@@ -22,9 +22,9 @@ Done when:
 ### 1.3 Promotional designs
 Spec: `marketing/DESIGN_BRIEF.md`.
 Done when:
-- [ ] Brand tokens set (colours, fonts) in `marketing/designs/brand.css`
-- [ ] Each design built as an HTML file and exported to PNG at the listed sizes (use Playwright to screenshot)
-- [ ] All 10 concepts exported, checked on a phone screen for readability
+- [x] Brand tokens set (colours, fonts) in `marketing/designs/brand.css`
+- [x] Each design built as an HTML file and exported to PNG at the listed sizes (`scripts/export-designs.js`)
+- [x] All 10 concepts exported (26 PNGs), checked for overflow and phone-size text. Ayo: swap in the real photo and look at them on your own phone
 
 ### 1.4 Optional sales site
 Spec: `sales-site/SPEC.md`. Only if Ayo asks; a WhatsApp link plus the waitlist form is enough to sell 20 seats.

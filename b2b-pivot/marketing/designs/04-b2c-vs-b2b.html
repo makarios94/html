@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>4 B2C vs B2B</title><link rel="stylesheet" href="brand.css">
+<style>
+.table { display: grid; grid-template-columns: 1fr 1fr; border: 0.3rem solid var(--line); border-radius: 2rem; overflow: hidden; }
+.table > div { padding: 3rem 3.6rem; border-top: 0.3rem solid var(--line); }
+.table > div:nth-child(odd) { border-right: 0.3rem solid var(--line); }
+.table .head { border-top: 0; font-size: 3.2rem; font-weight: 800; letter-spacing: 0.12em; color: var(--ink-2); }
+.table .head.b2b { background: var(--ink); color: var(--navy); }
+.label { font-size: 3.2rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.8rem; }
+.val { font-size: 5.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.b2c .val { color: var(--ink-2); }
+.dots { display: flex; gap: 1rem; margin-top: 1.6rem; }
+.dots i { width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 0.4rem solid currentColor; display: block; }
+.b2c .dots { color: var(--ink-2); }
+.f-linkedin .h2 { font-size: 8rem; }
+.f-linkedin .table > div { padding: 1.8rem 3.2rem; }
+.f-linkedin .val { font-size: 4.4rem; }
+.f-linkedin .label { margin-bottom: 0.2rem; }
+.f-linkedin .dots { margin-top: 1rem; }
+.f-linkedin .dots i { width: 2.8rem; height: 2.8rem; }
+</style></head>
+<body><div class="canvas" data-cta="The B2B rules, taught live">
+<div class="main">
+  <div class="h2">Same skills.<br><span class="accent">Different</span> rules.</div>
+  <div class="table">
+    <div class="head">B2C</div><div class="head b2b">B2B</div>
+    <div class="b2c"><div class="label">What counts</div><div class="val">Likes</div></div>
+    <div><div class="label">What counts</div><div class="val">Pipeline</div></div>
+    <div class="b2c"><div class="label">Who buys</div><div class="val">One buyer</div><div class="dots"><i></i></div></div>
+    <div><div class="label">Who buys</div><div class="val">A committee</div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="b2c"><div class="label">Time to buy</div><div class="val">Days</div></div>
+    <div><div class="label">Time to buy</div><div class="val">Months</div></div>
+  </div>
+</div></div>
+<script src="common.js"></script>
+</body></html>

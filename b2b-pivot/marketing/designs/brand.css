@@ -1,0 +1,88 @@
+/* The B2B Pivot: brand tokens and shared layout.
+   Change a colour, font or the photo here and every design updates on the next export. */
+
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 800; src: url(fonts/inter-latin-800-normal.woff2) format('woff2'); }
+
+:root {
+  /* Colours (DESIGN_BRIEF.md) */
+  --navy: #0F1B2D;
+  --navy-2: #16263D;        /* raised panels */
+  --line: #2A3B55;          /* rules and outlines */
+  --ink: #F5F3EE;           /* off-white text */
+  --ink-2: #B9BFC9;         /* secondary text, 9:1 on navy */
+  --amber: #F2A900;         /* accent: key word or number only */
+
+  --font: Inter, 'Manrope', system-ui, sans-serif;
+
+  /* Ayo's photo. Replace the placeholder: put the photo in img/ and change this line. */
+  --photo: url(img/ayo-placeholder.svg);
+}
+
+/* 1rem = 10px on a 1080px-wide canvas; everything scales with the canvas width. */
+html { font-size: calc(100vw / 108); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 100vw; height: 100vh; overflow: hidden;
+  background: var(--navy); color: var(--ink);
+  font-family: var(--font); font-size: 3.4rem; line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Canvas ---------- */
+.canvas {
+  position: relative; height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 8rem 8rem 7rem;
+}
+/* Stories: keep text out of the Instagram/WhatsApp top bar and reply bar. */
+.f-story .canvas { padding: 19rem 7rem 25rem; }
+.f-linkedin .canvas, .f-community .canvas { padding: 7rem 7.5rem 6rem; }
+
+.top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 3.2rem; font-weight: 700; letter-spacing: 0.02em;
+  padding-bottom: 3rem; border-bottom: 0.3rem solid var(--line);
+}
+.top .date { font-weight: 500; color: var(--ink-2); }
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4.5rem; min-height: 0; }
+.cta {
+  display: flex; justify-content: space-between; align-items: center; gap: 3rem;
+  padding-top: 3rem; border-top: 0.3rem solid var(--line);
+  font-size: 3.2rem; font-weight: 600;
+}
+.cta .reply { background: var(--ink); color: var(--navy); padding: 1.6rem 3rem; border-radius: 1rem; font-weight: 800; white-space: nowrap; }
+
+/* ---------- Type ---------- */
+.eyebrow { font-size: 3.2rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.h1 { font-size: 13rem; font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+.h2 { font-size: 9.6rem; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
+.h3 { font-size: 6.4rem; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+.lead { font-size: 4.4rem; font-weight: 500; line-height: 1.3; color: var(--ink); }
+.sub { font-size: 3.6rem; font-weight: 500; color: var(--ink-2); }
+.small { font-size: 3.2rem; color: var(--ink-2); }
+.accent { color: var(--amber); }
+
+/* ---------- Pieces ---------- */
+.panel { background: var(--navy-2); border: 0.3rem solid var(--line); border-radius: 2rem; padding: 4rem 4.5rem; }
+.photo {
+  background: var(--photo) center 25% / cover no-repeat var(--navy-2);
+  border: 0.3rem solid var(--line); border-radius: 2.4rem; flex-shrink: 0;
+}
+.rows { display: flex; flex-direction: column; gap: 2.4rem; }
+.row { display: flex; gap: 3rem; align-items: baseline; }
+.row .num { font-weight: 800; color: var(--amber); min-width: 6rem; }
+
+/* Show or hide parts per format: .only-tall shows in feed and story; .only-story in story. */
+.f-linkedin .only-tall, .f-community .only-tall { display: none !important; }
+.only-story { display: none !important; }
+.f-story .only-story { display: revert !important; }
+.f-story .no-story { display: none !important; }
+
+/* Square formats have less height: tighten spacing. */
+.f-linkedin .main, .f-community .main { gap: 3.4rem; }
+.f-linkedin .h1, .f-community .h1 { font-size: 11rem; }
+.nw { white-space: nowrap; }

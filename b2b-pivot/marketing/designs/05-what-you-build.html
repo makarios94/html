@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>5 What you'll build</title><link rel="stylesheet" href="brand.css">
+<style>
+.list { display: flex; flex-direction: column; gap: 1.6rem; }
+.item { display: grid; grid-template-columns: 7rem 1fr auto; align-items: center; gap: 2.4rem; background: var(--navy-2); border: 0.3rem solid var(--line); border-radius: 1.4rem; padding: 2.2rem 3rem; font-size: 3.4rem; font-weight: 600; }
+.item .s { font-size: 3.2rem; font-weight: 800; color: var(--ink-2); letter-spacing: 0.08em; }
+.item svg { width: 4.4rem; height: 4.4rem; }
+.f-story .item { padding: 2.2rem 2.6rem; font-size: 3.4rem; }
+.f-story .main { gap: 3.6rem; }
+.f-story .h2 { font-size: 7.6rem !important; }
+</style></head>
+<body><div class="canvas" data-cta="Your portfolio piece by week 3">
+<div class="main">
+  <div class="h2" style="font-size:8.6rem">You leave with a <span class="accent">real</span> B2B marketing plan</div>
+  <div class="lead">ICP, messaging, content and ABM plan for a real company.</div>
+  <div class="list">
+    <div class="item"><span class="s">S1</span><span>Buyer map and sales cycle</span><svg></svg></div>
+    <div class="item"><span class="s">S2</span><span>ICP, personas, messaging house</span><svg></svg></div>
+    <div class="item"><span class="s">S3</span><span>30-day content and demand plan</span><svg></svg></div>
+    <div class="item"><span class="s">S4</span><span>ABM plan for 10 target accounts</span><svg></svg></div>
+    <div class="item"><span class="s">S5</span><span>B2B CV, LinkedIn and case study</span><svg></svg></div>
+  </div>
+</div></div>
+<script>
+document.querySelectorAll('.item svg').forEach(function (s) {
+  s.setAttribute('viewBox', '0 0 44 44');
+  s.innerHTML = '<path d="M10 23 L19 32 L35 13" fill="none" stroke="#F5F3EE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+});
+</script>
+<script src="common.js"></script>
+</body></html>

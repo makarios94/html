@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>7 Glossary carousel</title><link rel="stylesheet" href="brand.css">
+<style>
+.slide { display: none; flex-direction: column; gap: 4.4rem; justify-content: center; height: 100%; }
+body[data-slide="1"] .s1, body[data-slide="2"] .s2, body[data-slide="3"] .s3, body[data-slide="4"] .s4,
+body[data-slide="5"] .s5, body[data-slide="6"] .s6, body[data-slide="7"] .s7 { display: flex; }
+.count { font-size: 3.2rem; font-weight: 800; color: var(--ink-2); letter-spacing: 0.1em; }
+.word { font-size: 16rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
+.long { font-size: 4rem; font-weight: 600; color: var(--ink-2); }
+.def { font-size: 5rem; font-weight: 600; line-height: 1.25; }
+.ex { border-left: 0.6rem solid var(--amber); padding-left: 3.4rem; font-size: 3.6rem; color: var(--ink-2); line-height: 1.35; }
+.ex b { color: var(--ink); }
+.words { display: flex; flex-wrap: wrap; gap: 1.6rem; }
+.words span { font-size: 4.4rem; font-weight: 800; padding: 1.4rem 3rem; border: 0.4rem solid var(--line); border-radius: 99rem; }
+.swipe { font-size: 3.2rem; font-weight: 700; color: var(--ink-2); }
+</style></head>
+<body><div class="canvas" data-cta="The B2B Pivot, live in January">
+<div class="main">
+  <section class="slide s1">
+    <div class="h2"><span class="accent">5</span> words every B2B marketer uses daily</div>
+    <div class="words"><span>Pipeline</span><span>ICP</span><span>MQL</span><span>SQL</span><span>ABM</span></div>
+    <div class="swipe">Swipe for each one, with a real example &rarr;</div>
+  </section>
+  <section class="slide s2">
+    <div class="count">1 / 5</div>
+    <div class="word accent">Pipeline</div>
+    <div class="def">The deals sales is working on, and what they're worth.</div>
+    <div class="ex">In B2B, it's the number marketing is judged on. <b>Leads matter when they turn into pipeline.</b></div>
+  </section>
+  <section class="slide s3">
+    <div class="count">2 / 5</div>
+    <div><div class="word accent">ICP</div><div class="long">Ideal customer profile</div></div>
+    <div class="def">The type of company you sell to: industry, size, location, and the trigger that makes them buy.</div>
+    <div class="ex"><b>Fidelis Bio, US preclinical CRO:</b> ICP built alongside a competitive analysis and an ABM framework.</div>
+  </section>
+  <section class="slide s4">
+    <div class="count">3 / 5</div>
+    <div><div class="word accent">MQL</div><div class="long">Marketing qualified lead</div></div>
+    <div class="def">A lead that has shown enough interest for marketing to pass on to sales.</div>
+    <div class="ex"><b>Example:</b> a webinar attendee who then asks for pricing.</div>
+  </section>
+  <section class="slide s5">
+    <div class="count">4 / 5</div>
+    <div><div class="word accent">SQL</div><div class="long">Sales qualified lead</div></div>
+    <div class="def">An MQL that sales has checked and agreed is worth a real conversation.</div>
+    <div class="ex"><b>GrynIndex, edtech:</b> 50+ SQLs a month.</div>
+  </section>
+  <section class="slide s6">
+    <div class="count">5 / 5</div>
+    <div><div class="word accent">ABM</div><div class="long">Account-based marketing</div></div>
+    <div class="def">Choosing specific companies and marketing to the people inside them.</div>
+    <div class="ex"><b>Scrapays, cleantech:</b> ABM and PPC together lifted B2B sign-ups 25%.</div>
+  </section>
+  <section class="slide s7">
+    <div class="h2">Learn to use all five in <span class="accent">3 weeks</span></div>
+    <div class="lead">The B2B Pivot: 6 live sessions with Ayo Adekunle. Build a full B2B marketing plan for a real company.</div>
+    <div class="sub">Tuesdays and Thursdays, 7 to 9pm WAT. 20 seats.</div>
+  </section>
+</div></div>
+<script src="common.js"></script>
+</body></html>
