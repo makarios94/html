@@ -39,8 +39,17 @@ For each session produce `course/session-0N/`:
 - `homework.md`: the capstone step, with a worked example
 Done when Ayo has reviewed and edited each session's notes.
 
+Progress:
+- [x] Session 1 drafted: notes, 22 slides (`slides.html` and `slides.pdf`), homework with worked example. Ayo: fill the `[bracketed]` story prompts and review
+- [ ] Session 2
+- [ ] Sessions 3 to 6
+
+Export and check a deck: `node scripts/export-slides.js 01`
+
 ### 2.2 Templates and cheat sheets
 Spec: `course/TEMPLATES.md`. Output as editable Markdown and as print-ready PDF.
+
+Progress: templates 1 (glossary) and 2 (buying committee map) drafted in `course/templates/` as Markdown. PDFs not yet made.
 
 ### 2.3 Capstone workbook
 Spec: `course/CAPSTONE_WORKBOOK.md`. One PDF, plus a Google Docs-friendly version.

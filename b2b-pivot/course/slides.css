@@ -1,0 +1,57 @@
+/* Shared slide style for all six sessions. Brand tokens match marketing/designs/brand.css. */
+@font-face { font-family: Inter; font-weight: 400; src: url(../marketing/designs/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 500; src: url(../marketing/designs/fonts/inter-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../marketing/designs/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../marketing/designs/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 800; src: url(../marketing/designs/fonts/inter-latin-800-normal.woff2) format('woff2'); }
+
+:root {
+  --navy: #0F1B2D; --navy-2: #16263D; --line: #2A3B55;
+  --ink: #F5F3EE; --ink-2: #B9BFC9; --amber: #F2A900;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #070D17; height: 100%; overflow: hidden; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* Each slide is a fixed 1920 x 1080 stage, scaled to fit the window by slides.js. */
+.slide {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: center center; display: none;
+  background: var(--navy); padding: 96px 120px 88px;
+  flex-direction: column; gap: 44px;
+}
+.slide.on { display: flex; }
+.slide .foot {
+  position: absolute; left: 120px; right: 120px; bottom: 40px;
+  display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; color: var(--ink-2);
+}
+
+/* Type: minimum 28px so it reads on a laptop screen share and a phone recording. */
+.kicker { font-size: 28px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+h1 { font-size: 132px; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+h2 { font-size: 76px; font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; }
+h3 { font-size: 44px; font-weight: 800; line-height: 1.15; }
+p, li { font-size: 38px; line-height: 1.4; font-weight: 500; }
+.muted { color: var(--ink-2); }
+.accent { color: var(--amber); }
+.big { font-size: 48px; font-weight: 600; line-height: 1.35; }
+ul, ol { padding-left: 1.2em; display: flex; flex-direction: column; gap: 18px; }
+li::marker { color: var(--amber); font-weight: 800; }
+.grow { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; min-height: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.panel { background: var(--navy-2); border: 3px solid var(--line); border-radius: 20px; padding: 40px 48px; }
+.quote { font-size: 60px; font-weight: 700; line-height: 1.2; border-left: 8px solid var(--amber); padding-left: 48px; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 18px 24px; border-bottom: 3px solid var(--line); font-size: 32px; line-height: 1.3; vertical-align: top; }
+th { font-size: 26px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+td:first-child { font-weight: 700; }
+td.num { font-variant-numeric: tabular-nums; }
+.hl td { background: var(--navy-2); }
+
+/* Print: one slide per page, for the PDF handout. */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: var(--navy); }
+  .slide { display: flex !important; position: relative; left: 0; top: 0; transform: none !important; page-break-after: always; break-after: page; }
+}
