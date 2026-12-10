@@ -117,3 +117,29 @@ Source: `src/films/four-decembers/` (with `shared.tsx`, the wall label, year fli
 `src/films/some-assets/`. Clips: `public/films/art-basel-throwback/c2hd/` (enhanced from `c2/`). From the repo root:
 `python3 .claude/skills/motion-designer/scripts/finish.py finals films/art-basel-throwback FourDecembers films/art-basel-throwback/final --aspects 9x16,1x1 --stems music,sfx --lead music`
 (and the same with `SomeAssets`).
+
+## Edition V thank-you (posted after the evening)
+
+`final/thank_you_9x16_v01.mp4`, `final/thank_you_1x1_v01.mp4` (26 s). Copy is the content plan's Dec 9 recap line
+("Five Decembers. Thank you for being in the room. See you at Edition VI.") plus the audience line from the Some
+Assets post copy.
+
+| Time | On screen | Picture |
+|---|---|---|
+| 0-4 s | Art Basel · Edition V · 2026 / the year rolls 2022 to 2026 / FIVE DECEMBERS. | The terrace under string lights, inside the digits; the camera goes through |
+| 4-15 s | THANK YOU / for being in the room. Then: Advisors, firm leaders, / investors and friends. | Eight photos from the night land one by one like prints on a pile, over a soft glow of the top one |
+| 15-20 s | See you at / EDITION VI. | The pile scatters; the toast lands large |
+| 20-26 s | ASSETLINK / Art Basel Evening · Edition V · Miami | The lockup |
+
+- Photos: only ones without another company's logo (client direction, Dec 10). The three-person shot was cropped
+  before the sponsor wall; the wall behind the "three" photo is out of focus and unreadable. Every photo shows in
+  full in both formats, so no guest is cut out of frame.
+- Guests on screen are from the night's own photos. Check everyone is happy to appear before any paid boost.
+- Music: the Some Assets score (ElevenLabs, already paid for). No new credits spent.
+
+**Post copy:** "Five Decembers. Thank you to everyone who joined us for our 5th Annual Art Basel Evening on the Miami
+River: advisors, firm leaders, investors and friends. Thank you for being in the room. See you at Edition VI."
+
+**Alt text:** A year counter rolls from 2022 to 2026 over a terrace lit with string lights, then photos of guests
+at ASSETLINK's Art Basel Evening land one by one like prints, with the words "Thank you for being in the room" and
+"See you at Edition VI", ending on the ASSETLINK logo.
