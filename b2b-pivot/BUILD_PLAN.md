@@ -15,9 +15,9 @@ Done when:
 ### 1.2 Promotional copy
 Spec: `marketing/COPY.md` (all copy is drafted; check it against CLAUDE.md and update credentials once confirmed).
 Done when:
-- [ ] Community teasers final for Marketing for Geeks and Digital Planet
-- [ ] Launch post, WhatsApp broadcast, DM scripts final
-- [ ] 10 daily content posts for 11 to 20 December written
+- [x] Community teasers final for Marketing for Geeks and Digital Planet
+- [x] Launch post, WhatsApp broadcast, DM scripts final
+- [x] 10 daily content posts for 11 to 20 December written (`marketing/DAILY_POSTS.md`; 3 posts need a detail from Ayo)
 
 ### 1.3 Promotional designs
 Spec: `marketing/DESIGN_BRIEF.md`.
@@ -50,7 +50,7 @@ One-page PDF: schedule, Google Meet link placeholder, WhatsApp group rules, pre-
 
 ## Quality checks before anything goes public
 
-- No em dashes (search the file for the character).
+- No em dashes (search the file for the character). `scripts/check-copy.sh` checks this and the other writing rules.
 - Every number and credential appears in CLAUDE.md's "Facts" list or has been confirmed by Ayo.
 - No income or job promises.
 - Read it on a phone screen.
