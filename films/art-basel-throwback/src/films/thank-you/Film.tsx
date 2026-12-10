@@ -53,7 +53,7 @@ const PrintCard: React.FC<{name: string; w: number; mat: number; dim?: number}> 
 	const L = useLayout();
 	const h = (w - 2 * mat) * (2 / 3) + 2 * mat;
 	return (
-		<div style={{width: w, height: h, background: '#FBFAF7', padding: mat, boxSizing: 'border-box', boxShadow: `0 ${28 * L.u}px ${60 * L.u}px rgba(0,0,0,0.45), 0 ${4 * L.u}px ${12 * L.u}px rgba(0,0,0,0.3)`, filter: dim ? `brightness(${(1 - 0.35 * dim).toFixed(3)})` : undefined}}>
+		<div style={{width: w, height: h, background: '#FBFAF7', padding: mat, boxSizing: 'border-box', boxShadow: `0 ${18 * L.u}px ${34 * L.u}px rgba(0,0,0,0.5)`, filter: dim ? `brightness(${(1 - 0.35 * dim).toFixed(3)})` : undefined}}>
 			<Img src={ty(name)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
 		</div>
 	);

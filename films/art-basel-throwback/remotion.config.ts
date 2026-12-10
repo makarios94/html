@@ -9,3 +9,6 @@ Config.setEntryPoint('src/index.ts');
 // new_project.py appends a setBrowserExecutable line here if the bundled headless browser cannot be downloaded.
 
 Config.setBrowserExecutable(String.raw`/usr/bin/google-chrome`);
+
+// Photo-heavy films (the thank-you pile) drop layers in headless Chrome when four frames render at once.
+Config.setConcurrency(2);
