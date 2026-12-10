@@ -105,11 +105,13 @@ const Glow: React.FC<{items: {name: string; at: number}[]; until: number}> = ({i
 	if (frame >= until) return null;
 	return (
 		<AbsoluteFill>
-			{items.map((p) => {
+			{items.map((p, i) => {
 				const o = prog(frame, p.at - 2, 14, ease.inOut);
-				if (o <= 0) return null;
+				// Skip any glow fully covered by the next one, so only one or two images are ever live.
+				if (o <= 0 || (items[i + 1] && prog(frame, items[i + 1].at - 2, 14, ease.inOut) >= 1)) return null;
 				const s = interpolate(frame, [p.at, p.at + 120], [1.15, 1.25], clamp);
-				return <Img key={p.name} src={ty(p.name)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: o, transform: `scale(${s.toFixed(4)})`, filter: `blur(${(44 * L.u).toFixed(1)}px) brightness(0.42) saturate(1.25)`}} />;
+				// Pre-blurred and darkened offline (ty/*_glow.jpg): a live CSS blur on eight full photos breaks Chrome's compositor.
+				return <Img key={p.name} src={ty(`${p.name}_glow`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: o, transform: `scale(${s.toFixed(4)})`}} />;
 			})}
 		</AbsoluteFill>
 	);
