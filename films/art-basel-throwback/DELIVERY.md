@@ -143,3 +143,26 @@ River: advisors, firm leaders, investors and friends. Thank you for being in the
 **Alt text:** A year counter rolls from 2022 to 2026 over a terrace lit with string lights, then photos of guests
 at ASSETLINK's Art Basel Evening land one by one like prints, with the words "Thank you for being in the room" and
 "See you at Edition VI", ending on the ASSETLINK logo.
+
+## Edition V thank-you, v2 "Flash" (client direction, Dec 11: fresher, less repetitive)
+
+`final/thank_you_flash_9x16_v01.mp4`, `final/thank_you_flash_1x1_v01.mp4` (26 s). A new visual and sound language,
+none of the promo kit: viewfinder and flash reveal, a bento grid that reflows on the beat, depth type set behind the
+guests (cut out on device with rembg, no upload), a film strip into the drop, and the six bars of the mark counting
+the editions to VI.
+
+| Time | On screen |
+|---|---|
+| 0-2 s | Viewfinder over the out-of-focus terrace: ASSETLINK · Edition V / Dec 3, 2026 · Miami River |
+| 2-5 s | Flash; the terrace develops; "Thank you," |
+| 5-9 s | Bento grid; text tile "for being in the room." |
+| 9-15 s | Depth cards: Five / Decembers. / One / room. |
+| 15-20 s | Film strip into the drop; the toast, "Cheers." with a glass clink |
+| 20-26 s | The mark's bars count Edition I to V; the sixth stays open: "See you at Edition VI." ASSETLINK |
+
+- Score: ElevenLabs Music v2.5, melodic afro house, 120 BPM, drop at 16 s (take 2 of 2, 780 credits).
+- Sound design: ElevenLabs Sound Effects v2: flash charge, shutter, tile snap, film reel, party ambience, glass clink
+  (about 170 credits). Files in `public/films/art-basel-throwback/sfx-el/`.
+- Rendered frame by frame (`tools/frames.mjs`): headless Chrome drops layers at random when photo-heavy films render
+  as video.
+- Guest photos, cut-outs and the finals are kept out of git for now (photos of people; awaiting the client's call).
