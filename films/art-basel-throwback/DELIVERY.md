@@ -166,3 +166,12 @@ the editions to VI.
 - Rendered frame by frame (`tools/frames.mjs`): headless Chrome drops layers at random when photo-heavy films render
   as video.
 - Guest photos, cut-outs and the finals are kept out of git for now (photos of people; awaiting the client's call).
+
+**Post copy, v2 (LinkedIn):** "Five Decembers. One room. Thank you to everyone who joined us on Thursday, Dec 3, for
+our 5th Annual Art Basel Evening at Seaspice on the Miami River. Advisors, firm leaders, investors and friends: you made
+it the best edition yet. Thank you for being in the room. See you at Edition VI. #ArtBasel #MiamiArtWeek
+#WealthManagement"
+
+**Post copy, v2 (Instagram):** "Five Decembers. One room. 🥂 Thank you to everyone who joined us for our 5th Annual Art
+Basel Evening on the Miami River. Thank you for being in the room. See you at Edition VI. #ArtBasel #MiamiArtWeek
+#ArtBasel2026 #Miami #ASSETLINK"
