@@ -86,7 +86,7 @@ const useBoxes = () => {
 	const m = 56 * u;
 	const panel = v ? {x: m, y: 240 * u, w: L.width - 2 * m, h: 760 * u} : {x: m, y: 48 * u, w: L.width - 2 * m, h: 600 * u};
 	const copyY = v ? 1040 * u : 680 * u;
-	const stackBase = v ? 1560 * u : 1290 * u;
+	const stackBase = v ? 1540 * u : 1230 * u;
 	return {panel, copyY, stackBase, u, v};
 };
 
@@ -542,7 +542,7 @@ export const Film: React.FC<FilmProps> = (props) => {
 		<FilmShell theme={theme} fonts={CT_FONTS} props={props} background={BG}>
 			<AbsoluteFill style={{background: `radial-gradient(ellipse 80% 55% at 50% ${v ? 70 : 72}%, rgba(69,144,210,${(0.1 * prog(frame, TILT, 60, ease.inOut)).toFixed(3)}) 0%, rgba(9,9,11,0) 70%)`}} />
 			{/* A slow, constant push on the UI shots (calm, never frozen). */}
-			<AbsoluteFill style={{transform: `scale(${interpolate(frame, [0, TILT], [1, 1.04], clamp).toFixed(4)})`, transformOrigin: '50% 30%'}}>
+			<AbsoluteFill style={{transform: `scale(${interpolate(frame, [0, TILT], [1, 1.03], clamp).toFixed(4)})`, transformOrigin: '50% 2%'}}>
 				<Panel />
 			</AbsoluteFill>
 			<AbsoluteFill style={{opacity: treeFade}}>
@@ -556,7 +556,7 @@ export const Film: React.FC<FilmProps> = (props) => {
 			<Line text={<>Most lists stop at “close enough.”</>} at={345} exitAt={440} top={copyY} size={copySize} />
 			<Line text="Yours shouldn’t." at={458} exitAt={566} top={copyY} size={copySize * 1.1} />
 			<Line text={<>We help you check it <span style={{fontStyle: 'italic', backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>twice.</span></>} at={790} exitAt={890} top={L.height * (v ? 0.16 : 0.08)} size={copySize * 1.1} />
-			<Line text="To every recruiter, wholesaler, asset manager and RIA team who built their list with us in 2026: thank you." at={915} exitAt={1100} top={L.height * (v ? 0.14 : 0.06)} size={copySize * 0.72} maxW={L.width * 0.84} />
+			<Line text="To every recruiter, wholesaler, asset manager and RIA team who built their list with us in 2026: thank you." at={915} exitAt={1100} top={L.height * (v ? 0.14 : 0.085)} size={copySize * 0.72} maxW={L.width * 0.84} />
 			<Line text={<>Merry Christmas from <span style={{fontStyle: 'italic', backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>AssetLink.</span></>} at={1150} exitAt={1250} top={L.height * (v ? 0.62 : 0.64)} size={copySize} />
 			<AbsoluteFill style={{transform: `scale(${interpolate(frame, [LOGO, DURATION_CT], [1, 1.05], clamp).toFixed(4)})`}}>
 				<LogoResolve />
