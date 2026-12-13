@@ -250,7 +250,8 @@ const Cursor: React.FC = () => {
 // ------------------------------------------------------------------------------------------------- the layer stack
 
 const WIDTHS = [1, 0.8, 0.62, 0.46, 0.32, 0.19];
-type Cam = {e: number; a: number; scale: number; cx: number; cy: number};
+/** ys: vertical spacing factor (9:16 packs the planes a little tighter so the stack clears the copy). */
+type Cam = {e: number; a: number; scale: number; cx: number; cy: number; ys: number};
 
 /** Orthographic camera: azimuth a around the vertical axis, then elevation e (0 = front-on, edge-on to the planes). */
 const project = (x: number, y: number, z: number, c: Cam): [number, number] => {
@@ -259,7 +260,7 @@ const project = (x: number, y: number, z: number, c: Cam): [number, number] => {
 	const xr = x * ca - z * sa;
 	const zr = x * sa + z * ca;
 	const sx = xr;
-	const sy = -y * Math.cos(c.e) + zr * Math.sin(c.e);
+	const sy = -y * c.ys * Math.cos(c.e) + zr * Math.sin(c.e);
 	return [c.cx + sx * c.scale, c.cy + sy * c.scale];
 };
 
@@ -274,10 +275,10 @@ const useCam = (): Cam => {
 	const e = (20 * Math.PI) / 180 * tilt;
 	const a = ((45 * tilt + 28 * orbit) * Math.PI) / 180;
 	const startScale = u;
-	const endScale = u * (v ? 0.95 : 0.74);
+	const endScale = u * (v ? 0.86 : 0.74);
 	const startCy = stackBase;
 	const endCy = L.height * (v ? 0.64 : 0.74);
-	return {e, a, scale: startScale + (endScale - startScale) * tilt, cx: L.width / 2, cy: startCy + (endCy - startCy) * tilt};
+	return {e, a, scale: startScale + (endScale - startScale) * tilt, cx: L.width / 2, cy: startCy + (endCy - startCy) * tilt, ys: v ? 0.74 + 0.26 * tilt : 1};
 };
 
 // Thin planes with wide gaps: in the 3D view they read as a tree's tiers, not a pyramid.
@@ -408,7 +409,7 @@ const Lights: React.FC<{collapse: number}> = ({collapse}) => {
 		dots.push(<circle key={`a${k}`} cx={pt[0]} cy={pt[1]} r={14 * u * p} fill="#FFFFFF" opacity={fade} />);
 		dots.push(<circle key={`ag${k}`} cx={pt[0]} cy={pt[1]} r={46 * u * p} fill={G3} opacity={0.25 * fade} />);
 		labels.push(
-			<div key={`l${k}`} style={{position: 'absolute', left: right ? pt[0] + 30 * u : undefined, right: right ? undefined : L.width - pt[0] + 30 * u, top: pt[1] - 22 * u, padding: `${8 * u}px ${16 * u}px`, borderRadius: 30 * u, background: 'rgba(24,24,27,0.92)', border: `${Math.max(1, 1.5 * u)}px solid ${VIOLET}`, fontFamily: sans, fontSize: (v ? 24 : 22) * u, color: '#FFFFFF', whiteSpace: 'nowrap', opacity: p * fade, transform: `translateY(${((1 - p) * 10 * u).toFixed(1)}px)`}}>
+			<div key={`l${k}`} style={{position: 'absolute', left: right ? Math.min(pt[0] + 30 * u, L.width - 300 * u) : undefined, right: right ? undefined : Math.min(L.width - pt[0] + 30 * u, L.width - 300 * u), top: pt[1] - 22 * u, padding: `${8 * u}px ${16 * u}px`, borderRadius: 30 * u, background: 'rgba(24,24,27,0.92)', border: `${Math.max(1, 1.5 * u)}px solid ${VIOLET}`, fontFamily: sans, fontSize: (v ? 24 : 22) * u, color: '#FFFFFF', whiteSpace: 'nowrap', opacity: p * fade, transform: `translateY(${((1 - p) * 10 * u).toFixed(1)}px)`}}>
 				{name}
 			</div>,
 		);
