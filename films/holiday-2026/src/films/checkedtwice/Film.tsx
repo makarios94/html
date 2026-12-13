@@ -268,10 +268,11 @@ const useCam = (): Cam => {
 	const L = useLayout();
 	const {stackBase, u, v} = useBoxes();
 	const tilt = CAM(Math.min(1, Math.max(0, (frame - TILT) / 75)));
-	const orbit = CAM(Math.min(1, Math.max(0, (frame - ORBIT) / 210)));
+	// The tree never stands still: it starts turning as soon as it has formed and keeps turning to the logo.
+	const orbit = Math.min(1, Math.max(0, (frame - (TILT + 70)) / (LOGO - TILT - 70)));
 	// A low camera (20 degrees) so the tiers separate like branches; at the mark's steeper angle they read as a pyramid.
 	const e = (20 * Math.PI) / 180 * tilt;
-	const a = ((45 * tilt + 20 * orbit) * Math.PI) / 180;
+	const a = ((45 * tilt + 28 * orbit) * Math.PI) / 180;
 	const startScale = u;
 	const endScale = u * (v ? 0.95 : 0.74);
 	const startCy = stackBase;
@@ -540,7 +541,10 @@ export const Film: React.FC<FilmProps> = (props) => {
 	return (
 		<FilmShell theme={theme} fonts={CT_FONTS} props={props} background={BG}>
 			<AbsoluteFill style={{background: `radial-gradient(ellipse 80% 55% at 50% ${v ? 70 : 72}%, rgba(69,144,210,${(0.1 * prog(frame, TILT, 60, ease.inOut)).toFixed(3)}) 0%, rgba(9,9,11,0) 70%)`}} />
-			<Panel />
+			{/* A slow, constant push on the UI shots (calm, never frozen). */}
+			<AbsoluteFill style={{transform: `scale(${interpolate(frame, [0, TILT], [1, 1.04], clamp).toFixed(4)})`, transformOrigin: '50% 30%'}}>
+				<Panel />
+			</AbsoluteFill>
 			<AbsoluteFill style={{opacity: treeFade}}>
 				<Stack collapse={collapse} />
 				<Lights collapse={collapse} />
@@ -554,8 +558,10 @@ export const Film: React.FC<FilmProps> = (props) => {
 			<Line text={<>We help you check it <span style={{fontStyle: 'italic', backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>twice.</span></>} at={790} exitAt={890} top={L.height * (v ? 0.16 : 0.08)} size={copySize * 1.1} />
 			<Line text="To every recruiter, wholesaler, asset manager and RIA team who built their list with us in 2026: thank you." at={915} exitAt={1100} top={L.height * (v ? 0.14 : 0.06)} size={copySize * 0.72} maxW={L.width * 0.84} />
 			<Line text={<>Merry Christmas from <span style={{fontStyle: 'italic', backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>AssetLink.</span></>} at={1150} exitAt={1250} top={L.height * (v ? 0.62 : 0.64)} size={copySize} />
-			<LogoResolve />
-			<EndCard />
+			<AbsoluteFill style={{transform: `scale(${interpolate(frame, [LOGO, DURATION_CT], [1, 1.05], clamp).toFixed(4)})`}}>
+				<LogoResolve />
+				<EndCard />
+			</AbsoluteFill>
 
 			{/* sound: the UI click and the digit tick run through the film; one sleigh bell, used twice */}
 			<SoundAt name="data" at={0} volume={0.5} />
