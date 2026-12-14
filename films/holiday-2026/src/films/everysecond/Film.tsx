@@ -7,7 +7,7 @@ import {cam, clamp, Copy, expoOut, G1, G2, G3, LY_FONTS, rand, serif, spring, us
 /*
  * "Every Second", AssetLink's New Year greeting (script v3, 14 Dec 2026). The script asks for a live-action macro
  * film; this is the code-built light version: every close-up is drawn (match, champagne, sparkler, watch, rain
- * bokeh, snow in a lamp beam, candle), hands, glasses and the wish are soft lit silhouettes. Ten seconds counted on
+ * bokeh, snow in a lamp beam, candle). No people: the hourglass, a meltwater drop and frost on a window carry 3-2-1. Ten seconds counted on
  * ten small lights, time stretching on 3-2-1, a hard cut to black and silence, then midnight in a glass of champagne,
  * golden rain over water, and three falling trails that settle into the AssetLink mark. 24 fps, 4:5 and 9:16.
  */
@@ -593,161 +593,205 @@ const ShotCandle: React.FC = () => {
 	);
 };
 
-// ------------------------------------------------------------------------------------------------- 9 hands
+// ------------------------------------------------------------------------------------------------- 9 the hourglass
 
-const ShotHands: React.FC = () => {
+const ShotHourglass: React.FC = () => {
 	const f = useCurrentFrame();
-	const {W, H} = useStage();
+	const {W, H, v} = useStage();
 	if (f < S9 || f >= S10) return null;
 	const t = f - S9;
-	const a = cam(prog(t, 0, 28, ease.linear));
-	const cy = H * 0.52;
-	const gap = 40 + 300 * (1 - a);
-	const hand = (side: -1 | 1, offs: number[], lens: number[], rim: boolean) => {
-		const palmX = W / 2 + side * (gap + 170);
-		const fx0 = W / 2 + side * (gap + 40);
-		const els: React.ReactNode[] = [];
-		els.push(<rect key="arm" x={side < 0 ? -200 : palmX} y={cy - 100} width={side < 0 ? palmX + 200 : W + 200 - palmX} height={210} rx={100} />);
-		els.push(<ellipse key="palm" cx={palmX} cy={cy + 10} rx={170} ry={128} />);
-		offs.forEach((o, i) => {
-			const len = lens[i];
-			const x = side < 0 ? fx0 - 60 : fx0 + 60 - len;
-			els.push(<rect key={'f' + i} x={x} y={cy + o - 14} width={len} height={28} rx={14} transform={`rotate(${side * (o / 40)} ${fx0} ${cy + o})`} />);
-		});
-		els.push(<rect key="th" x={side < 0 ? palmX + 40 : palmX - 170} y={cy - 150} width={130} height={34} rx={17} transform={`rotate(${side * -28} ${palmX} ${cy - 130})`} />);
-		return <g fill={rim ? '#FFC27A' : '#160E0B'}>{els}</g>;
-	};
-	const L = (rim: boolean) => hand(-1, [-90, -30, 30, 90], [210, 236, 228, 190], rim);
-	const R = (rim: boolean) => hand(1, [-120, -60, 0, 60], [180, 222, 238, 214], rim);
+	const p = t / (S10 - S9);
+	const s = 1 + 0.05 * cam(p);
+	const cx = W * 0.54;
+	const cy = H * 0.5;
+	const hh = H * (v ? 0.27 : 0.31);
+	const bw = W * (v ? 0.25 : 0.24);
+	const top = cy - hh + 22;
+	const bot = cy + hh - 22;
+	const bulb = `M ${cx - bw} ${top} C ${cx - bw} ${cy - hh * 0.25} ${cx - 18} ${cy - 46} ${cx - 9} ${cy} C ${cx - 18} ${cy + 46} ${cx - bw} ${cy + hh * 0.25} ${cx - bw} ${bot} L ${cx + bw} ${bot} C ${cx + bw} ${cy + hh * 0.25} ${cx + 18} ${cy + 46} ${cx + 9} ${cy} C ${cx + 18} ${cy - 46} ${cx + bw} ${cy - hh * 0.25} ${cx + bw} ${top} Z`;
+	const st = cy - hh * 0.42 + hh * 0.06 * p;
+	const sandTop = `M ${cx - bw} ${st} L ${cx - 46} ${st} Q ${cx} ${st + 70} ${cx + 46} ${st} L ${cx + bw} ${st} L ${cx + bw} ${cy + 2} L ${cx - bw} ${cy + 2} Z`;
+	const mh = hh * (0.3 + 0.05 * p);
+	const base = bot - 30;
+	const mound = `M ${cx - bw} ${bot} L ${cx - bw} ${base} Q ${cx} ${base - mh * 2} ${cx + bw} ${base} L ${cx + bw} ${bot} Z`;
+	const peak = base - mh;
+	const grains = Array.from({length: 46}, (_, k) => {
+		const y = cy + ((t * 2.2 + k * 13.7) % (peak - cy));
+		return <circle key={k} cx={cx + (rand(k, 161) - 0.5) * 5} cy={y} r={1.6 + rand(k, 162) * 1.4} fill="#FFE1A6" opacity={0.85} />;
+	});
+	const cap = (y: number) => (
+		<g>
+			<rect x={cx - bw - 60} y={y - 22} width={bw * 2 + 120} height={44} rx={10} fill="#2A180D" />
+			<rect x={cx - bw - 60} y={y - 22} width={bw * 2 + 120} height={6} rx={3} fill="#FFC98A" opacity={0.45} />
+		</g>
+	);
 	return (
 		<Svg>
 			<defs>
-				<Blur id="es-hr" s={5} />
-				<Blur id="es-hs" s={1.4} />
-				<Blur id="es-hb" s={16} />
+				<clipPath id="es-hg">
+					<path d={bulb} />
+				</clipPath>
+				<linearGradient id="es-sand" x1="0" y1="0" x2="1" y2="0">
+					<stop offset="0" stopColor="#8A5A26" />
+					<stop offset="0.5" stopColor="#E3B064" />
+					<stop offset="1" stopColor="#9A6A30" />
+				</linearGradient>
+				<Blur id="es-hb" s={14} />
+				<Blur id="es-hh" s={3} />
 			</defs>
 			<rect width={W} height={H} fill="#0C0705" />
 			<g filter="url(#es-hb)">
 				<Bokeh n={12} seed={101} colors={[WARM, CREAM, GOLD]} rMin={50} rMax={120} o={0.22} />
 			</g>
-			<Glow x={W / 2} y={cy - 40} r={H * 0.6} g="es-warm" o={0.55} />
-			<Glow x={W / 2} y={cy - 160} r={260} g="es-cream" o={0.45 * a} />
-			{/* rim light first, slightly up and out, then the dark hands over it */}
-			<g filter="url(#es-hr)" opacity={0.85} transform="translate(0 -5)">
-				{R(true)}
-				{L(true)}
-			</g>
-			<g filter="url(#es-hs)">
-				{R(false)}
-				{L(false)}
+			<Glow x={cx + 120} y={cy - 60} r={H * 0.55} g="es-warm" o={0.45} />
+			<g transform={`translate(${cx} ${cy}) scale(${s.toFixed(4)}) translate(${-cx} ${-cy})`}>
+				{/* posts behind the glass */}
+				{[-1, 1].map((sd) => (
+					<rect key={sd} x={cx + sd * (bw + 34) - 8} y={cy - hh} width={16} height={hh * 2} rx={6} fill="#24150B" />
+				))}
+				<path d={bulb} fill="#FFF1DC" opacity={0.05} />
+				<g clipPath="url(#es-hg)">
+					<path d={sandTop} fill="url(#es-sand)" />
+					<path d={mound} fill="url(#es-sand)" />
+					<line x1={cx} y1={cy} x2={cx} y2={peak} stroke="#E8BC74" strokeWidth={3} opacity={0.9} />
+					{grains}
+				</g>
+				<path d={bulb} fill="none" stroke="#FFF1DC" strokeOpacity={0.45} strokeWidth={3} />
+				<path d={`M ${cx - bw + 18} ${top + 30} C ${cx - bw + 18} ${cy - hh * 0.3} ${cx - 40} ${cy - 70} ${cx - 22} ${cy - 30}`} stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={6} fill="none" strokeLinecap="round" filter="url(#es-hh)" />
+				<path d={`M ${cx + bw - 22} ${bot - 40} C ${cx + bw - 22} ${cy + hh * 0.35} ${cx + 50} ${cy + 80} ${cx + 26} ${cy + 36}`} stroke="#FFD9A0" strokeOpacity={0.4} strokeWidth={5} fill="none" strokeLinecap="round" filter="url(#es-hh)" />
+				{/* a dry rasp of light where the sand pours through the neck */}
+				<Glow x={cx} y={cy + 6} r={40} g="es-cream" o={0.6} />
+				{cap(cy - hh)}
+				{cap(cy + hh)}
 			</g>
 		</Svg>
 	);
 };
 
-// ------------------------------------------------------------------------------------------------- 10 glasses
+// ------------------------------------------------------------------------------------------------- 10 the drop
 
-const ShotGlasses: React.FC = () => {
+const ShotDrop: React.FC = () => {
 	const f = useCurrentFrame();
 	const {W, H, v} = useStage();
 	if (f < S10 || f >= S11) return null;
 	const t = f - S10;
-	const s = 1 + 0.06 * cam(t / 32);
-	const px = W * 0.5;
-	const py = H * (v ? 0.38 : 0.36);
-	const rimD = lerp(175, 128, cam(prog(t, 0, 26, ease.linear)));
-	const dirs = [-160, -122, -90, -58, -20];
-	const glasses = dirs.map((deg, i) => {
-		const a = (deg * Math.PI) / 180; // each glass reaches up from below to the meeting point
-		const dx = Math.cos(a);
-		const dy = -Math.sin(a);
-		const gx = px + dx * rimD;
-		const gy = py + dy * rimD;
-		const rot = (Math.atan2(dy, dx) * 180) / Math.PI - 90;
-		const glint = (t * 0.12 + i * 0.27) % 1;
-		const gl = Math.cos(glint * Math.PI * 2) * 52;
-		return (
-			<g key={i} transform={`translate(${gx.toFixed(1)} ${gy.toFixed(1)}) rotate(${rot.toFixed(2)})`}>
-				<path d="M -56 0 C -54 140 -30 300 -16 380 L 16 380 C 30 300 54 140 56 0 Z" fill="#FFF1DC" fillOpacity={0.06} stroke="#FFEBD0" strokeOpacity={0.38} strokeWidth={2.5} />
-				<path d="M -50 40 C -48 150 -28 300 -15 372 L 15 372 C 28 300 48 150 50 40 Z" fill="url(#es-champ)" opacity={0.6} />
-				{[0, 1, 2, 3, 4, 5].map((k) => {
-					const by = 360 - ((t * (3 + k) + k * 37) % 320);
-					return <circle key={k} cx={((k % 3) - 1) * 9} cy={by} r={2.2} fill="#FFF8E6" opacity={0.8} />;
-				})}
-				<rect x={-8} y={380} width={16} height={900} fill="#FFF1DC" opacity={0.12} />
-				<ellipse cx={0} cy={0} rx={56} ry={11} fill="none" stroke="#FFF6E2" strokeOpacity={0.9} strokeWidth={3} />
-				<Glow x={gl} y={Math.sin(glint * Math.PI * 2) * 10} r={26} g="es-white" o={0.95} />
-				<path d="M -40 30 C -38 140 -24 280 -12 360" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={4} fill="none" />
-			</g>
-		);
-	});
+	const cx = W * 0.46;
+	const tipY = H * (v ? 0.36 : 0.38);
+	const iw = 170;
+	const REL = 20;
+	const r = t < REL ? 16 + 40 * cam(t / REL) : 56;
+	const fall = t < REL ? 0 : 0.9 * Math.pow(t - REL, 2) + 4 * (t - REL);
+	const dy = tipY + r * 0.95 + fall;
+	const stretch = t < REL ? 1 + 0.18 * (t / REL) : 1 + 0.18 * Math.exp(-(t - REL) / 3) * Math.cos((t - REL) / 1.4);
+	const r2 = t < REL + 2 ? 0 : Math.min(24, (t - REL - 2) * 2);
+	const drop = (x: number, y: number, rr: number, sy: number, key: string) => (
+		<g key={key} transform={`translate(${x} ${y}) scale(${(1 / Math.sqrt(sy)).toFixed(3)} ${sy.toFixed(3)})`}>
+			<circle r={rr} fill="url(#es-dropfill)" />
+			<circle r={rr} fill="none" stroke="#FFF3DE" strokeOpacity={0.55} strokeWidth={1.4} />
+			{[0, 1, 2, 3].map((k) => (
+				<circle key={k} cx={(rand(k, 171) - 0.5) * rr * 0.9} cy={rr * (0.15 + 0.4 * rand(k, 172))} r={rr * (0.08 + 0.1 * rand(k, 173))} fill={k % 2 ? GOLD : CREAM} opacity={0.8} />
+			))}
+			<circle cx={-rr * 0.38} cy={-rr * 0.42} r={rr * 0.2} fill="#FFFFFF" opacity={0.95} />
+			<ellipse cx={rr * 0.1} cy={rr * 0.72} rx={rr * 0.4} ry={rr * 0.14} fill="#FFE3A3" opacity={0.7} />
+		</g>
+	);
 	return (
 		<Svg>
 			<defs>
-				<linearGradient id="es-ceil" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#2A170C" />
-					<stop offset="1" stopColor="#080505" />
+				<linearGradient id="es-ice" x1="0" y1="0" x2="1" y2="0">
+					<stop offset="0" stopColor="#FFFFFF" stopOpacity={0.1} />
+					<stop offset="0.35" stopColor="#FFF4E2" stopOpacity={0.55} />
+					<stop offset="0.6" stopColor="#FFFFFF" stopOpacity={0.15} />
+					<stop offset="1" stopColor="#FFD9A0" stopOpacity={0.4} />
 				</linearGradient>
-				<Blur id="es-gb" s={10} />
+				<radialGradient id="es-dropfill" cx="0.45" cy="0.4">
+					<stop offset="0" stopColor="#1A1008" stopOpacity={0.15} />
+					<stop offset="0.8" stopColor="#3A2410" stopOpacity={0.35} />
+					<stop offset="1" stopColor="#FFE9C2" stopOpacity={0.7} />
+				</radialGradient>
+				<Blur id="es-db" s={14} />
+				<Blur id="es-dh" s={2} />
 			</defs>
-			<rect width={W} height={H} fill="url(#es-ceil)" />
-			<g filter="url(#es-gb)">
-				<Bokeh n={34} seed={111} colors={[WARM, CREAM, GOLD]} rMin={14} rMax={40} o={0.5} yMax={H * 0.5} />
+			<rect width={W} height={H} fill="#0D0806" />
+			<g filter="url(#es-db)">
+				<Bokeh n={26} seed={181} colors={[WARM, CREAM, GOLD, '#FF8A5C']} rMin={30} rMax={90} o={0.32} dx={t * 0.8} />
 			</g>
-			<Glow x={px} y={py - 120} r={H * 0.5} g="es-warm" o={0.45} />
-			<g transform={`translate(${px} ${py}) scale(${s.toFixed(4)}) translate(${-px} ${-py})`}>{glasses}</g>
+			{/* the eave and its icicle, catching the party light behind */}
+			<rect x={0} y={-10} width={W} height={H * 0.06 + 10} fill="#120B08" />
+			<rect x={0} y={H * 0.06 - 8} width={W} height={10} fill="#FFF1DC" opacity={0.25} />
+			<path d={`M ${cx - iw} ${H * 0.06} Q ${cx - iw * 0.4} ${(H * 0.06 + tipY) / 2} ${cx - 4} ${tipY - 6} Q ${cx} ${tipY + 4} ${cx + 4} ${tipY - 6} Q ${cx + iw * 0.5} ${(H * 0.06 + tipY) / 2} ${cx + iw} ${H * 0.06} Z`} fill="url(#es-ice)" />
+			<path d={`M ${cx - iw * 0.55} ${H * 0.07} Q ${cx - iw * 0.2} ${(H * 0.06 + tipY) / 2} ${cx - 3} ${tipY - 20}`} stroke="#FFFFFF" strokeOpacity={0.6} strokeWidth={4} fill="none" filter="url(#es-dh)" />
+			{[0.3, 0.55].map((k, i) => (
+				<path key={i} d={`M ${cx - iw * (1 - k) * 0.9} ${H * 0.06 + (tipY - H * 0.06) * k} q ${iw * (1 - k)} 10 ${iw * (1 - k) * 1.8} 0`} stroke="#FFF4E2" strokeOpacity={0.3} strokeWidth={2} fill="none" />
+			))}
+			{t < REL ? <path d={`M ${cx - 6} ${tipY - 4} Q ${cx - r * 0.5} ${tipY + r * 0.2} ${cx} ${dy}`} stroke="#FFF4E2" strokeOpacity={0.3} strokeWidth={2} fill="none" /> : null}
+			{r2 > 0 ? drop(cx, tipY + r2 * 0.9, r2, 1, 'd2') : null}
+			{dy < H + 40 ? drop(cx, dy, r, stretch, 'd1') : null}
 		</Svg>
 	);
 };
 
-// ------------------------------------------------------------------------------------------------- 11 the wish
+// ------------------------------------------------------------------------------------------------- 11 frost on the window
 
-const PROFILE =
-	'M -150 -260 C -60 -330 110 -320 150 -200 C 170 -150 172 -100 166 -70 C 175 -48 205 -18 224 12 L 226 24 C 206 34 192 38 182 42 C 190 56 192 70 182 80 C 189 92 187 105 172 112 C 170 128 176 152 160 172 C 130 192 96 196 70 202 L 62 300 C 70 420 80 520 90 700 L -260 700 L -200 280 C -235 160 -245 0 -232 -120 C -220 -200 -190 -240 -150 -260 Z';
+type Seg = {x1: number; y1: number; x2: number; y2: number; d: number; b: number; len: number};
+const frost = (W: number, H: number) => {
+	const segs: Seg[] = [];
+	const SPEED = 30; // px per frame
+	const grow = (x: number, y: number, a: number, len: number, d: number, b: number, sd: number) => {
+		const x2 = x + Math.cos(a) * len;
+		const y2 = y + Math.sin(a) * len;
+		segs.push({x1: x, y1: y, x2, y2, d, b, len});
+		if (d >= 3) return;
+		const kids = d === 0 ? 7 : 4;
+		for (let k = 1; k <= kids; k++) {
+			const at = (k / (kids + 1)) * len;
+			const side = k % 2 ? 1 : -1;
+			grow(x + Math.cos(a) * at, y + Math.sin(a) * at, a + side * (Math.PI / 3) * (0.85 + 0.3 * rand(k, sd)), len * (0.36 + 0.14 * rand(k, sd + 1)) * (1 - at / len * 0.5), d + 1, b + at / SPEED + 1, sd * 3 + k);
+		}
+	};
+	const seeds: [number, number, number, number][] = [
+		[0, 0, 0.75, 1.1],
+		[W, 0, Math.PI - 0.8, 1.0],
+		[0, H, -0.7, 1.15],
+		[W, H, Math.PI + 0.75, 1.05],
+		[0, H * 0.45, 0.1, 0.7],
+		[W, H * 0.6, Math.PI - 0.15, 0.75],
+	];
+	seeds.forEach(([x, y, a, s], i) => grow(x, y, a, Math.min(W, H) * 0.46 * s, 0, i * 1.5, 7 + i));
+	return {segs, SPEED};
+};
 
-const ShotWish: React.FC = () => {
+const ShotFrost: React.FC = () => {
 	const f = useCurrentFrame();
 	const {W, H, v} = useStage();
 	if (f < S11 || f >= BLACK) return null;
-	const t = f - S11;
-	const s = 1 + 0.04 * (t / 30);
-	const fx = W * 0.4;
-	const fy = H * (v ? 0.5 : 0.48);
-	const sc = v ? 1.2 : 1.05;
+	const t = f - S11 + 10;
+	const {segs, SPEED} = frost(W, H);
+	const lines = segs.map((sg, i) => {
+		const q = Math.max(0, Math.min(1, ((t - sg.b) * SPEED) / sg.len));
+		if (q <= 0) return null;
+		const x2 = sg.x1 + (sg.x2 - sg.x1) * q;
+		const y2 = sg.y1 + (sg.y2 - sg.y1) * q;
+		return <line key={i} x1={sg.x1} y1={sg.y1} x2={x2} y2={y2} stroke="#E2E8FF" strokeOpacity={0.75 - sg.d * 0.12} strokeWidth={4 - sg.d * 0.9} strokeLinecap="round" />;
+	});
 	return (
 		<Svg>
 			<defs>
-				<linearGradient id="es-win" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#A9B2FF" />
-					<stop offset="1" stopColor="#4E4DB8" />
-				</linearGradient>
-				<linearGradient id="es-facelight" x1="0" y1="0" x2="1" y2="0">
-					<stop offset="0.35" stopColor="#B8C0FF" stopOpacity={0} />
-					<stop offset="1" stopColor="#B8C0FF" stopOpacity={0.4} />
-				</linearGradient>
-				<Blur id="es-fw" s={26} />
-				<Blur id="es-fr" s={4} />
-				<Blur id="es-fs" s={1.2} />
+				<radialGradient id="es-night" cx="0.6" cy="0.32" r="0.8">
+					<stop offset="0" stopColor="#3A3C8A" />
+					<stop offset="0.5" stopColor="#15163F" />
+					<stop offset="1" stopColor="#06061A" />
+				</radialGradient>
+				<Blur id="es-fg" s={6} />
+				<Blur id="es-fm" s={30} />
 			</defs>
-			<rect width={W} height={H} fill="#05050C" />
-			<g filter="url(#es-fw)">
-				<rect x={W * 0.66} y={H * 0.04} width={W * 0.5} height={H * 0.78} fill="url(#es-win)" opacity={0.6} />
-				<rect x={W * 0.66 + W * 0.2} y={H * 0.04} width={14} height={H * 0.78} fill="#05050C" opacity={0.8} />
-				<rect x={W * 0.66} y={H * 0.36} width={W * 0.5} height={14} fill="#05050C" opacity={0.8} />
+			<rect width={W} height={H} fill="url(#es-night)" />
+			<circle cx={W * 0.62} cy={H * (v ? 0.3 : 0.28)} r={90} fill="#E6E9FF" opacity={0.28} filter="url(#es-fm)" />
+			<Glow x={W * 0.62} y={H * (v ? 0.3 : 0.28)} r={520} g="es-cool" o={0.22} />
+			<g filter="url(#es-fg)" opacity={0.7}>
+				{lines}
 			</g>
-			<Glow x={W} y={H * 0.35} r={H * 0.6} g="es-cool" o={0.35} />
-			<g transform={`translate(${fx} ${fy}) scale(${(sc * s).toFixed(4)})`}>
-				<g filter="url(#es-fr)" transform="translate(7 0)">
-					<path d={PROFILE} fill="#C4CAFF" opacity={0.85} />
-				</g>
-				<g filter="url(#es-fs)">
-					<path d={PROFILE} fill="#0B0B16" />
-					<path d={PROFILE} fill="url(#es-facelight)" />
-					<path d="M 92 -64 Q 110 -52 130 -62" stroke="#05050C" strokeWidth={4} fill="none" strokeLinecap="round" />
-					<path d="M 96 -60 L 92 -52 M 106 -56 L 103 -48 M 116 -56 L 115 -48" stroke="#05050C" strokeWidth={2} />
-					<path d="M -170 -250 C -80 -330 100 -330 150 -205 C 60 -250 -20 -230 -90 -170 C -150 -110 -200 0 -220 140 C -250 40 -250 -150 -170 -250 Z" fill="#050509" />
-				</g>
-			</g>
+			<g>{lines}</g>
 		</Svg>
 	);
 };
@@ -1118,9 +1162,9 @@ export const Film: React.FC<FilmProps> = (props) => {
 					<ShotRain />
 					<ShotLamp />
 					<ShotCandle />
-					<ShotHands />
-					<ShotGlasses />
-					<ShotWish />
+					<ShotHourglass />
+					<ShotDrop />
+					<ShotFrost />
 					<ShotMidnight />
 					<ShotRain2 />
 					<ShotMark />
@@ -1136,9 +1180,9 @@ export const Film: React.FC<FilmProps> = (props) => {
 			<Num n="6" at={S6} to={S7} x={W * 0.74} y={H * 0.38} />
 			<Num n="5" at={S7} to={S8} x={W * 0.22} y={H * 0.68} />
 			<Num n="4" at={S8} to={S9} x={W * 0.77} y={H * 0.3} />
-			<Num n="3" at={S9} to={S10} x={W * 0.5} y={H * (v ? 0.22 : 0.18)} />
-			<Num n="2" at={S10} to={S11} x={W * 0.5} y={H * (v ? 0.7 : 0.84)} />
-			<Num n="1" at={S11} to={BLACK} x={W * 0.2} y={H * (v ? 0.2 : 0.18)} />
+			<Num n="3" at={S9} to={S10} x={W * 0.17} y={H * (v ? 0.2 : 0.16)} />
+			<Num n="2" at={S10} to={S11} x={W * 0.75} y={H * (v ? 0.66 : 0.7)} />
+			<Num n="1" at={S11} to={BLACK} x={W * 0.5} y={H * 0.5} />
 			<Year />
 			<Copy text="Thank you for every second of 2026." at={S13 + 18} exitAt={S14 - 8} y={H * (v ? 0.66 : 0.78)} size={56} />
 			<Copy text="Happy New Year from AssetLink." at={SIGN} exitAt={DURATION_ES + 20} y={H * (v ? 0.62 : 0.66)} size={54} />
