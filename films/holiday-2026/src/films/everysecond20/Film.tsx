@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+import {loadFont as loadPlayfair} from '@remotion/google-fonts/PlayfairDisplay';
 import {ease, FilmProps, FilmShell, Music, prog, Sfx, useLayout} from '../../kit';
 import {MARK_GRADIENT, theme} from '../checkedtwice/theme';
 import {cam, clamp, Copy, expoOut, G1, G2, G3, LY_FONTS, rand, serif, spring, useStage} from '../layers/Film';
@@ -32,9 +33,6 @@ const BLACK = 242; // hard cut, silence
 const MID = 256; // midnight
 const S13 = 330; // golden rain over water
 const S14 = 394; // three trails, the mark
-const SETTLE = S14 + 14;
-const GROW = S14 + 28;
-const SIGN = GROW + 14;
 
 const TXT = '#FFF4E2';
 const WARM = '#FFB54D';
@@ -121,30 +119,41 @@ const Flame: React.FC<{id: string; x: number; y: number; h: number; w: number; l
 	);
 };
 
-/** A countdown numeral: serif, warm white, enters through a defocus (8 px to sharp in 6 frames). Never slides. */
-const Num: React.FC<{n: string; at: number; to: number; x: number; y: number; size?: number; out?: number}> = ({n, at, to, x, y, size, out = 0}) => {
+const heavy = loadPlayfair('normal', {weights: ['800'], subsets: ['latin']}).fontFamily;
+
+/**
+ * A countdown numeral, set heavy and big. It lands on its tick: drops from 132% to size in 4 frames out of a short
+ * defocus, with a burst of light behind it that dies away, then pushes in slowly while it holds. Never slides.
+ */
+const Num: React.FC<{n: string; at: number; to: number; x: number; y: number; size: number; out?: number; push?: number}> = ({n, at, to, x, y, size, out = 0, push = 0.04}) => {
 	const frame = useCurrentFrame();
 	const L = useLayout();
-	const {v} = useStage();
 	if (frame < at || frame >= to) return null;
-	const p = prog(frame, at, 6, ease.out);
-	const o = out > 0 ? 1 - prog(frame, to - out, out, ease.in) : 1;
-	const s = size ?? (v ? 180 : 160);
+	const a = frame - at;
+	const p = Math.min(1, a / 4);
+	const land = expoOut(p);
+	const sc = (1.32 - 0.32 * land) * (1 + push * (a / Math.max(1, to - at)));
+	const flash = Math.exp(-a / 4);
+	const o = (out > 0 ? 1 - prog(frame, to - out, out, ease.in) : 1) * Math.min(1, (a + 1) / 2);
 	return (
 		<div
 			style={{
 				position: 'absolute',
 				left: x * L.u,
 				top: y * L.u,
-				transform: 'translate(-50%, -50%)',
-				fontFamily: serif,
-				fontSize: s * L.u,
+				transform: `translate(-50%, -50%) scale(${sc.toFixed(4)})`,
+				fontFamily: heavy,
+				fontWeight: 800,
+				fontSize: size * L.u,
 				lineHeight: 1,
-				color: TXT,
-				opacity: Math.sqrt(p) * o,
-				filter: `blur(${((1 - p) * 8 * L.u).toFixed(2)}px)`,
-				textShadow: `0 0 ${30 * L.u}px rgba(255,200,120,0.35), 0 ${4 * L.u}px ${20 * L.u}px rgba(0,0,0,0.5)`,
+				letterSpacing: '-0.02em',
 				whiteSpace: 'nowrap',
+				background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF3DC 48%, #F2C25B 100%)',
+				WebkitBackgroundClip: 'text',
+				backgroundClip: 'text',
+				WebkitTextFillColor: 'transparent',
+				opacity: o,
+				filter: `blur(${((1 - p) * 10 * L.u).toFixed(2)}px) drop-shadow(0 0 ${((18 + 70 * flash) * L.u).toFixed(1)}px rgba(255,196,110,${(0.3 + 0.55 * flash).toFixed(3)})) drop-shadow(0 ${(8 * L.u).toFixed(1)}px ${(22 * L.u).toFixed(1)}px rgba(0,0,0,0.55))`,
 			}}
 		>
 			{n}
@@ -604,7 +613,7 @@ const ShotHourglass: React.FC = () => {
 	const t = f - S9;
 	const p = t / (S10 - S9);
 	const s = 1 + 0.05 * cam(p);
-	const cx = W * 0.54;
+	const cx = W * 0.66;
 	const cy = H * 0.5;
 	const hh = H * (v ? 0.27 : 0.31);
 	const bw = W * (v ? 0.25 : 0.24);
@@ -933,7 +942,7 @@ const Year: React.FC = () => {
 	const f = useCurrentFrame();
 	const {W, H, v} = useStage();
 	if (f < MID) return null;
-	return <Num n="2027" at={MID + 6} to={S13} x={W * 0.5} y={H * (v ? 0.18 : 0.15)} size={v ? 230 : 210} out={8} />;
+	return <Num n="2027" at={MID} to={S13} x={W * 0.5} y={H * (v ? 0.18 : 0.15)} size={v ? 270 : 240} out={8} push={0.06} />;
 };
 
 // ------------------------------------------------------------------------------------------------- 13 golden rain over water
@@ -1048,22 +1057,36 @@ const LAYERS = [
 ];
 const MC = [404, 427];
 
+const IMPACT = [S14 + 14, S14 + 11, S14 + 8]; // per layer, top/middle/bottom: the bottom layer lands first
+const LOCKED = S14 + 25;
+const SIGN = LOCKED + 8;
+
+/** Hard spring for the bars: out of the line to 108% in 4 frames, settled by 12. */
+const snap = (t: number) => (t <= 0 ? 0 : t >= 12 ? 1 : 1 - Math.exp(-t / 1.6) * Math.cos(t / 1.3));
+
 const ShotMark: React.FC = () => {
 	const f = useCurrentFrame();
 	const {W, H, v} = useStage();
 	if (f < S14) return null;
 	const t = f - S14;
-	const size = v ? 340 : 300;
+	const size = v ? 360 : 320;
 	const sc = size / 672;
 	const mcy = H * (v ? 0.42 : 0.4);
 	const toAbs = (x: number, y: number) => [W / 2 + (x - MC[0]) * sc, mcy + (y - MC[1]) * sc];
-	const drift = 1 + 0.03 * prog(f, GROW, DURATION_ES20 - GROW, ease.linear);
-	const settle = cam(prog(f, SETTLE, 14, ease.linear));
-	const lineFade = 1 - prog(f, GROW + 4, 14, ease.linear);
-	const xs = [W / 2 - 70, W / 2, W / 2 + 70];
-	const glint = f >= GROW + 10 ? Math.max(0, 1 - Math.abs(f - GROW - 16) / 8) : 0;
+	const xs = [W / 2 - 84, W / 2 + 6, W / 2 + 96];
+	let sx = 0;
+	let sy = 0;
+	IMPACT.forEach((I, k) => {
+		if (f < I) return;
+		const a = f - I;
+		const amp = [5, 6, 8][k] * Math.exp(-a / 2.2);
+		sy += amp * Math.sin(a * 2.4);
+		sx += amp * 0.4 * Math.cos(a * 3.1);
+	});
+	const drift = 1 + 0.03 * prog(f, LOCKED, DURATION_ES20 - LOCKED, ease.linear);
+	const lk = f - LOCKED;
 	const embers = Array.from({length: 26}, (_, i) => {
-		const y = ((rand(i, 151) * H + f * (0.6 + rand(i, 152))) % H);
+		const y = (rand(i, 151) * H + f * (0.6 + rand(i, 152))) % H;
 		return <circle key={i} cx={rand(i, 153) * W + Math.sin(f / 20 + i) * 8} cy={y} r={1.6 + rand(i, 154) * 1.6} fill={GOLD} opacity={0.18 + 0.25 * rand(i, 155)} />;
 	});
 	return (
@@ -1077,54 +1100,93 @@ const ShotMark: React.FC = () => {
 					<stop offset="0" stopColor={MARK_GRADIENT[0]} />
 					<stop offset="1" stopColor={MARK_GRADIENT[1]} />
 				</linearGradient>
-				<Blur id="es-tb" s={8} />
+				<linearGradient id="es-sweep" x1="0" y1="0" x2="1" y2="0">
+					<stop offset="0" stopColor="#FFFFFF" stopOpacity={0} />
+					<stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0.75} />
+					<stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
+				</linearGradient>
+				<clipPath id="es-markclip">
+					{MARK_BARS.map((pts, i) => (
+						<polygon key={i} points={pts.map((p) => p.join(',')).join(' ')} />
+					))}
+				</clipPath>
+				<Blur id="es-tb" s={9} />
 			</defs>
-			<rect width={W} height={H} fill="url(#es-msky)" opacity={prog(t, 0, 8, ease.linear)} />
+			<rect width={W} height={H} fill="url(#es-msky)" />
 			{embers}
-			<g transform={`translate(${W / 2} ${mcy}) scale(${drift.toFixed(4)}) translate(${-W / 2} ${-mcy})`}>
-				<Glow x={W / 2} y={mcy} r={size * 1.3} g="es-violet" o={0.3 * settle} />
-				{/* the mark, grown out of its three lines of light */}
-				{f >= GROW - 2 ? (
-					<g transform={`translate(${W / 2} ${mcy}) scale(${sc}) translate(${-MC[0]} ${-MC[1]})`}>
-						{LAYERS.map((ly, k) => {
-							const g = spring(f, GROW + k * 2);
-							return (
-								<g key={k} transform={`translate(0 ${ly.y}) scale(1 ${Math.max(0.02, g).toFixed(4)}) translate(0 ${-ly.y})`} opacity={Math.min(1, g * 1.5)}>
-									{ly.bars.map((bi) => (
-										<polygon key={bi} points={MARK_BARS[bi].map((p) => p.join(',')).join(' ')} fill="url(#es-mark)" />
-									))}
+			<g transform={`translate(${sx.toFixed(2)} ${sy.toFixed(2)}) translate(${W / 2} ${mcy}) scale(${drift.toFixed(4)}) translate(${-W / 2} ${-mcy})`}>
+				{lk >= 0 ? <Glow x={W / 2} y={mcy} r={size * (1.2 + 0.3 * expoOut(lk / 10))} g="es-violet" o={0.32 + 0.3 * Math.exp(-lk / 5)} /> : null}
+				{/* the bars, sprung out of their lines of light */}
+				<g transform={`translate(${W / 2} ${mcy}) scale(${sc}) translate(${-MC[0]} ${-MC[1]})`}>
+					{LAYERS.map((ly, k) => {
+						const a = f - IMPACT[k] - 2;
+						const g = snap(a);
+						if (g <= 0) return null;
+						const hot = 1 - Math.min(1, Math.max(0, a) / 8);
+						return (
+							<g key={k} transform={`translate(0 ${ly.y}) scale(1 ${g.toFixed(4)}) translate(0 ${-ly.y})`}>
+								{ly.bars.map((bi) => (
+									<g key={bi}>
+										<polygon points={MARK_BARS[bi].map((p) => p.join(',')).join(' ')} fill="url(#es-mark)" />
+										<polygon points={MARK_BARS[bi].map((p) => p.join(',')).join(' ')} fill="#FFF6E2" opacity={hot} />
+									</g>
+								))}
+							</g>
+						);
+					})}
+					{lk >= 0 && lk < 14 ? (
+						<g clipPath="url(#es-markclip)">
+							<rect x={-200 + 1100 * (lk / 13)} y={0} width={260} height={900} fill="url(#es-sweep)" transform="skewX(-25)" />
+						</g>
+					) : null}
+				</g>
+				{/* three trails falling hard, each snapping into a white-hot line on impact */}
+				{LAYERS.map((ly, k) => {
+					const I = IMPACT[k];
+					const [xl, yl] = toAbs(88, ly.y);
+					const [xr] = toAbs(720, ly.y);
+					const xi = xs[k];
+					if (f < I) {
+						const q = Math.max(0, Math.min(1, (f - (I - 12)) / 12));
+						if (q <= 0) return null;
+						const head = lerp(-140, yl, q * q);
+						const tail = 260 + 640 * q;
+						return (
+							<g key={k}>
+								<line x1={xi} y1={head - tail} x2={xi} y2={head} stroke={GOLD} strokeOpacity={0.75} strokeWidth={38} filter="url(#es-tb)" />
+								<line x1={xi} y1={head - tail} x2={xi} y2={head} stroke="#FFF1CC" strokeOpacity={0.6} strokeWidth={8} />
+								<line x1={xi} y1={head - tail * 0.45} x2={xi} y2={head} stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" />
+								<Glow x={xi} y={head} r={120} g="es-white" o={1} />
+							</g>
+						);
+					}
+					const a = f - I;
+					const e = expoOut(Math.min(1, a / 3));
+					const lo = 1 - prog(f, I + 5, 8, ease.linear);
+					const sparks = a < 14
+						? Array.from({length: 18}, (_, j) => {
+								const ang = (j % 2 ? 0 : Math.PI) + (rand(j, I) - 0.5) * 1.3 - (j % 2 ? 0.25 : -0.25);
+								const sp = 12 + 18 * rand(j, I + 1);
+								const d = sp * a * (1 - a / 30);
+								const px = xi + Math.cos(ang) * d;
+								const py = yl + Math.sin(ang) * d * 0.6 - 4 * a + 0.9 * a * a;
+								return <line key={j} x1={px} y1={py} x2={px - Math.cos(ang) * 14} y2={py - Math.sin(ang) * 8 + 2} stroke="#FFF1CC" strokeWidth={2.4} strokeLinecap="round" opacity={1 - a / 14} />;
+							})
+						: null;
+					return (
+						<g key={k}>
+							{lo > 0 ? (
+								<g opacity={lo}>
+									<line x1={lerp(xi, xl, e)} y1={yl} x2={lerp(xi, xr, e)} y2={yl} stroke={GOLD} strokeOpacity={0.7} strokeWidth={26} filter="url(#es-tb)" />
+									<line x1={lerp(xi, xl, e)} y1={yl} x2={lerp(xi, xr, e)} y2={yl} stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" />
 								</g>
-							);
-						})}
-					</g>
-				) : null}
-				{/* three trails falling in parallel, settling into three stacked lines */}
-				{lineFade > 0
-					? LAYERS.map((ly, k) => {
-							const [xl, yl] = toAbs(88, ly.y);
-							const [xr] = toAbs(720, ly.y);
-							const fall = Math.pow(Math.min(1, (t + 6) / 20), 1.5);
-							const head = lerp(-60 - k * 50, yl, fall);
-							const vx1 = xs[k];
-							const vy1 = head - 300;
-							const x1 = lerp(vx1, xl, settle);
-							const y1 = lerp(vy1, yl, settle);
-							const x2 = lerp(xs[k], xr, settle);
-							const y2 = lerp(head, yl, settle);
-							return (
-								<g key={k} opacity={lineFade}>
-									<line x1={x1} y1={y1} x2={x2} y2={y2} stroke={GOLD} strokeOpacity={0.6} strokeWidth={22} strokeLinecap="round" filter="url(#es-tb)" />
-									<line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#FFF1CC" strokeWidth={5} strokeLinecap="round" />
-									<Glow x={x2} y={y2} r={60} g="es-white" o={0.8 * (1 - settle)} />
-								</g>
-							);
-						})
-					: null}
-				{glint > 0 ? (
-					<g transform={`translate(${W / 2 + size * 0.32} ${mcy - size * 0.5}) scale(${(glint * 1.4).toFixed(3)})`}>
-						<path d="M0 -30 L4 -4 L30 0 L4 4 L0 30 L-4 4 L-30 0 L-4 -4 Z" fill="#FFFFFF" opacity={glint} />
-					</g>
-				) : null}
+							) : null}
+							{a < 10 ? <Glow x={xi} y={yl} r={260} g="es-white" o={Math.exp(-a / 2.5)} /> : null}
+							{sparks}
+						</g>
+					);
+				})}
+				{lk >= 0 && lk < 18 ? <circle cx={W / 2} cy={mcy} r={lerp(size * 0.55, size * 2.1, expoOut(lk / 16))} fill="none" stroke={CREAM} strokeWidth={3} opacity={0.5 * (1 - lk / 18)} /> : null}
 			</g>
 		</Svg>
 	);
@@ -1132,13 +1194,16 @@ const ShotMark: React.FC = () => {
 
 // ------------------------------------------------------------------------------------------------- grade
 
+const KICKS = [S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, MID];
 const Grade: React.FC = () => {
 	const f = useCurrentFrame();
 	const L = useLayout();
+	const kick = KICKS.reduce((m, at) => (f >= at && f < at + 8 ? Math.max(m, Math.exp(-(f - at) / 2.2)) : m), 0);
 	const tint = f < S11 ? 'rgba(255,150,60,0.16)' : f < BLACK ? 'rgba(110,110,255,0.14)' : 'rgba(123,100,242,0.10)';
 	return (
 		<>
 			<AbsoluteFill style={{background: tint, mixBlendMode: 'overlay', pointerEvents: 'none'}} />
+			{kick > 0.01 ? <AbsoluteFill style={{background: '#FFE2B0', mixBlendMode: 'screen', opacity: 0.16 * kick, pointerEvents: 'none'}} /> : null}
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)', pointerEvents: 'none'}} />
 			<AbsoluteFill style={{backgroundImage: `url(${staticFile('films/layers/grain.png')})`, backgroundSize: `${512 * L.u}px`, mixBlendMode: 'soft-light', opacity: 0.3, pointerEvents: 'none'}} />
 		</>
@@ -1175,16 +1240,16 @@ export const Film: React.FC<FilmProps> = (props) => {
 			)}
 
 			<Dateline />
-			<Num n="10" at={S2} to={S3} x={W * 0.7} y={H * 0.47} />
-			<Num n="9" at={S3} to={S4} x={W * 0.2} y={H * (v ? 0.24 : 0.22)} />
-			<Num n="8" at={S4} to={S5} x={W * 0.22} y={H * 0.7} />
-			<Num n="7" at={S5} to={S6} x={W * 0.2} y={H * (v ? 0.16 : 0.15)} />
-			<Num n="6" at={S6} to={S7} x={W * 0.74} y={H * 0.38} />
-			<Num n="5" at={S7} to={S8} x={W * 0.22} y={H * 0.68} />
-			<Num n="4" at={S8} to={S9} x={W * 0.77} y={H * 0.3} />
-			<Num n="3" at={S9} to={S10} x={W * 0.17} y={H * (v ? 0.2 : 0.16)} />
-			<Num n="2" at={S10} to={S11} x={W * 0.75} y={H * (v ? 0.66 : 0.7)} />
-			<Num n="1" at={S11} to={BLACK} x={W * 0.5} y={H * 0.5} />
+			<Num n="10" at={S2} to={S3} x={W * 0.72} y={H * 0.42} size={v ? 380 : 340} />
+			<Num n="9" at={S3} to={S4} x={W * 0.28} y={H * (v ? 0.22 : 0.24)} size={v ? 460 : 420} />
+			<Num n="8" at={S4} to={S5} x={W * 0.24} y={H * 0.68} size={v ? 460 : 420} />
+			<Num n="7" at={S5} to={S6} x={W * 0.27} y={H * 0.3} size={v ? 460 : 420} />
+			<Num n="6" at={S6} to={S7} x={W * 0.5} y={H * 0.5} size={v ? 520 : 480} />
+			<Num n="5" at={S7} to={S8} x={W * 0.25} y={H * 0.62} size={v ? 460 : 420} />
+			<Num n="4" at={S8} to={S9} x={W * 0.5} y={H * (v ? 0.28 : 0.26)} size={v ? 460 : 420} />
+			<Num n="3" at={S9} to={S10} x={W * 0.22} y={H * 0.5} size={v ? 620 : 560} push={0.07} />
+			<Num n="2" at={S10} to={S11} x={W * 0.74} y={H * 0.64} size={v ? 620 : 560} push={0.07} />
+			<Num n="1" at={S11} to={BLACK} x={W * 0.5} y={H * 0.5} size={v ? 720 : 640} push={0.1} />
 			<Year />
 			<Copy text="Thank you for every second of 2026." at={S13 + 6} exitAt={S14 - 6} y={H * (v ? 0.66 : 0.78)} size={56} />
 			<Copy text="Happy New Year from AssetLink." at={SIGN} exitAt={DURATION_ES20 + 20} y={H * (v ? 0.62 : 0.66)} size={54} />
@@ -1207,6 +1272,10 @@ export const Film: React.FC<FilmProps> = (props) => {
 			<Sfx name="cheer" at={MID + 30} dir="sfx-wc" volume={0.16} />
 			<Sfx name="fireworks" at={MID + 48} dir="sfx-wc" volume={0.22} />
 			<Sfx name="thud" at={S14 - 24} dir="sfx-es" volume={0.3} />
+			{IMPACT.map((at, k) => (
+				<Sfx key={'imp' + k} name="impact" at={at - 1} dir="sfx-es" volume={[0.5, 0.42, 0.36][k]} pitch={[1.12, 1.06, 1][k]} />
+			))}
+			<Sfx name="chime" at={LOCKED} dir="sfx-ct" volume={0.4} />
 			<Sfx name="tick" at={DURATION_ES20 - 14} dir="sfx-wc" volume={0.3} />
 		</FilmShell>
 	);
