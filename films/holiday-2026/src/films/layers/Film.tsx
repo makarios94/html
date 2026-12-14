@@ -13,41 +13,41 @@ import {theme} from '../checkedtwice/theme';
  * generated frames, no Santa, no red and green. Characters move on 2s; the camera and the snow move on 1s.
  */
 
-const serif = loadPlayfair('normal', {weights: ['400'], subsets: ['latin']}).fontFamily;
+export const serif = loadPlayfair('normal', {weights: ['400'], subsets: ['latin']}).fontFamily;
 loadPlayfair('italic', {weights: ['400'], subsets: ['latin']});
 export const LY_FONTS = [serif];
 
 export const FPS_LY = 24;
 export const DURATION_LY = 1080;
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const cam = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // bezier .65,0,.35,1 (approx.)
-const expoOut = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
-const on2s = (f: number) => Math.floor(f / 2) * 2;
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const cam = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // bezier .65,0,.35,1 (approx.)
+export const expoOut = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+export const on2s = (f: number) => Math.floor(f / 2) * 2;
 /** The signature move: layers land with a spring, 5-6% overshoot, settled within 10 frames. */
-const spring = (f: number, at: number) => {
+export const spring = (f: number, at: number) => {
 	const t = on2s(f) - at;
 	if (t <= 0) return 0;
 	if (t >= 14) return 1;
 	return 1 - Math.exp(-t / 2.6) * Math.cos(t / 2.1);
 };
-const rand = (i: number, k: number) => {
+export const rand = (i: number, k: number) => {
 	const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
 	return x - Math.floor(x);
 };
 
 // Palette from the script.
-const NIGHT = '#0E1530';
-const EDGE = '#09090B';
-const AMBER = '#FFC861';
-const GLOW = '#FFE3A3';
-const SNOW = '#F4EFE6';
-const SLATE = '#2A3150';
-const DUSK = '#4B3F7A';
-const G1 = '#7B64F2';
-const G2 = '#4590D2';
-const G3 = '#1FA6DA';
-const SKIN = ['#8D5524', '#C68642', '#E0AC69', '#5C3A21', '#F1C27D', '#A0673A'];
-const HAIR = ['#1E140E', '#2B1D14', '#3B2A1E', '#D9D4CC', '#121212', '#6B4A2F'];
+export const NIGHT = '#0E1530';
+export const EDGE = '#09090B';
+export const AMBER = '#FFC861';
+export const GLOW = '#FFE3A3';
+export const SNOW = '#F4EFE6';
+export const SLATE = '#2A3150';
+export const DUSK = '#4B3F7A';
+export const G1 = '#7B64F2';
+export const G2 = '#4590D2';
+export const G3 = '#1FA6DA';
+export const SKIN = ['#8D5524', '#C68642', '#E0AC69', '#5C3A21', '#F1C27D', '#A0673A'];
+export const HAIR = ['#1E140E', '#2B1D14', '#3B2A1E', '#D9D4CC', '#121212', '#6B4A2F'];
 
 // Shots (24 fps).
 const S2 = 72;
@@ -61,7 +61,7 @@ const S9 = 960;
 const BEAT = (24 * 60) / 84;
 
 /** Design-space size: 1080 wide, height per aspect. */
-const useStage = () => {
+export const useStage = () => {
 	const L = useLayout();
 	const H = L.height / L.u;
 	return {W: 1080, H, u: L.u, v: L.isVertical};
@@ -70,7 +70,7 @@ const useStage = () => {
 // ------------------------------------------------------------------------------------------------- snow and copy
 
 /** Three depths of slow round flakes, falling all the way through the film. */
-const Snow: React.FC<{dim?: number}> = ({dim = 1}) => {
+export const Snow: React.FC<{dim?: number}> = ({dim = 1}) => {
 	const frame = useCurrentFrame();
 	const {W, H} = useStage();
 	const flakes: React.ReactNode[] = [];
@@ -92,7 +92,7 @@ const Snow: React.FC<{dim?: number}> = ({dim = 1}) => {
 };
 
 /** One line of copy: warm-white serif, words rise 6 px and fade over 8 frames, 2 frames apart. */
-const Copy: React.FC<{text: string; at: number; exitAt: number; y?: number; size?: number; italic?: boolean}> = ({text, at, exitAt, y, size = 64, italic = false}) => {
+export const Copy: React.FC<{text: string; at: number; exitAt: number; y?: number; size?: number; italic?: boolean}> = ({text, at, exitAt, y, size = 64, italic = false}) => {
 	const frame = useCurrentFrame();
 	const L = useLayout();
 	const {H, v} = useStage();
@@ -117,7 +117,7 @@ const Copy: React.FC<{text: string; at: number; exitAt: number; y?: number; size
 // ------------------------------------------------------------------------------------------------- people
 
 /** A faceless paper figure: head, hair, a sweater body, arms. Warmth comes from posture (lean, tilt). */
-const Person: React.FC<{x: number; y: number; s?: number; skin: string; hair: string; top: string; lean?: number; hairStyle?: number; armsUp?: number}> = ({x, y, s = 1, skin, hair, top, lean = 0, hairStyle = 0, armsUp = 0}) => (
+export const Person: React.FC<{x: number; y: number; s?: number; skin: string; hair: string; top: string; lean?: number; hairStyle?: number; armsUp?: number}> = ({x, y, s = 1, skin, hair, top, lean = 0, hairStyle = 0, armsUp = 0}) => (
 	<g transform={`translate(${x} ${y}) rotate(${lean}) scale(${s})`}>
 		{/* body */}
 		<path d="M-30 0 C-30 -46 30 -46 30 0 L30 52 L-30 52 Z" fill={top} />
@@ -148,7 +148,7 @@ const Window: React.FC<{x: number; y: number; w: number; glow: number; mullion?:
 	</g>
 );
 
-const Defs: React.FC = () => (
+export const Defs: React.FC = () => (
 	<defs>
 		<radialGradient id="amberGlow">
 			<stop offset="0" stopColor={AMBER} stopOpacity={0.55} />
