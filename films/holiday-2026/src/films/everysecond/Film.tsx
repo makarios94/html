@@ -1137,10 +1137,10 @@ export const Film: React.FC<FilmProps> = (props) => {
 			<Num n="5" at={S7} to={S8} x={W * 0.22} y={H * 0.68} />
 			<Num n="4" at={S8} to={S9} x={W * 0.77} y={H * 0.3} />
 			<Num n="3" at={S9} to={S10} x={W * 0.5} y={H * (v ? 0.22 : 0.18)} />
-			<Num n="2" at={S10} to={S11} x={W * 0.5} y={H * (v ? 0.8 : 0.84)} />
+			<Num n="2" at={S10} to={S11} x={W * 0.5} y={H * (v ? 0.7 : 0.84)} />
 			<Num n="1" at={S11} to={BLACK} x={W * 0.2} y={H * (v ? 0.2 : 0.18)} />
 			<Year />
-			<Copy text="Thank you for every second of 2026." at={S13 + 18} exitAt={S14 - 8} y={H * (v ? 0.74 : 0.78)} size={56} />
+			<Copy text="Thank you for every second of 2026." at={S13 + 18} exitAt={S14 - 8} y={H * (v ? 0.66 : 0.78)} size={56} />
 			<Copy text="Happy New Year from AssetLink." at={SIGN} exitAt={DURATION_ES + 20} y={H * (v ? 0.62 : 0.66)} size={54} />
 
 			{/* sound: the celesta opens; one small sound per number; silence before midnight */}
