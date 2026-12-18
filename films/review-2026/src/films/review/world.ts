@@ -1,32 +1,37 @@
-import {BLUE, MARK_GRADIENT, NAVY, NIGHT_GRADIENT, PURPLE} from './theme';
+import {BLUE, MARK_GRADIENT, NAVY, PURPLE} from './theme';
 
-/** One "world" per part of the series: light for what worked, navy for what didn't, the night gradient for what's catching on. */
+/**
+ * A colour world. Every finding gets its own, and the next one floods in as liquid, so the film flows from colour
+ * to colour like a year-end recap instead of paging through cards.
+ */
 export type World = {
-	key: 'light' | 'dark' | 'night';
-	/** CSS background for the whole frame. */
-	ground: string;
+	key: string;
+	/** Solid ground colour. */
+	base: string;
+	/** Two colours for the slow liquid blobs that drift over the ground. */
+	blobs: [string, string];
 	ink: string;
 	muted: string;
 	faint: string;
 	line: string;
 	/** Main data colour (fills). */
 	a1: string;
-	/** Highlight (the one number that matters, labels). */
+	/** Highlight (the one number that matters). */
 	a2: string;
 	/** Empty bar tracks and unfilled dots. */
 	track: string;
 	card: string;
-	/** The giant index number behind each finding. */
 	ghost: string;
 	dark: boolean;
 };
 
 export const LIGHT: World = {
 	key: 'light',
-	ground: 'radial-gradient(120% 80% at 85% 10%, #EEEBFF 0%, #FBFBFD 55%)',
+	base: '#FBFBFD',
+	blobs: ['rgba(116,70,255,0.16)', 'rgba(34,164,246,0.14)'],
 	ink: NAVY,
-	muted: 'rgba(21,26,56,0.70)',
-	faint: 'rgba(21,26,56,0.50)',
+	muted: 'rgba(21,26,56,0.72)',
+	faint: 'rgba(21,26,56,0.52)',
 	line: '#CDC9E2',
 	a1: PURPLE,
 	a2: BLUE,
@@ -36,32 +41,56 @@ export const LIGHT: World = {
 	dark: false,
 };
 
-export const DARK: World = {
-	key: 'dark',
-	ground: 'radial-gradient(110% 80% at 20% 0%, #1F2550 0%, #151A38 45%, #0B0D26 100%)',
+export const LAVENDER: World = {
+	...LIGHT,
+	key: 'lavender',
+	base: '#ECEAFF',
+	blobs: ['rgba(116,70,255,0.22)', 'rgba(255,255,255,0.9)'],
+	track: '#D9D5F5',
+};
+
+export const PURPLE_W: World = {
+	key: 'purple',
+	base: PURPLE,
+	blobs: ['rgba(116,70,255,0.9)', 'rgba(34,164,246,0.55)'],
 	ink: '#FFFFFF',
-	muted: 'rgba(255,255,255,0.74)',
-	faint: 'rgba(255,255,255,0.52)',
+	muted: 'rgba(255,255,255,0.82)',
+	faint: 'rgba(255,255,255,0.62)',
+	line: 'rgba(255,255,255,0.28)',
+	a1: '#FFFFFF',
+	a2: '#A8EBFF',
+	track: 'rgba(255,255,255,0.22)',
+	card: 'rgba(255,255,255,0.10)',
+	ghost: 'rgba(255,255,255,0.06)',
+	dark: true,
+};
+
+export const NAVY_W: World = {
+	key: 'navy',
+	base: '#0E1230',
+	blobs: ['rgba(116,70,255,0.42)', 'rgba(34,164,246,0.30)'],
+	ink: '#FFFFFF',
+	muted: 'rgba(255,255,255,0.76)',
+	faint: 'rgba(255,255,255,0.54)',
 	line: 'rgba(255,255,255,0.16)',
 	a1: '#8A78FF',
-	a2: MARK_GRADIENT[1],
-	track: 'rgba(255,255,255,0.10)',
+	a2: '#5CC4FF',
+	track: 'rgba(255,255,255,0.12)',
 	card: 'rgba(255,255,255,0.06)',
 	ghost: 'rgba(255,255,255,0.035)',
 	dark: true,
 };
 
 export const NIGHT: World = {
+	...NAVY_W,
 	key: 'night',
-	ground: NIGHT_GRADIENT.replace('90deg', '160deg'),
-	ink: '#FFFFFF',
-	muted: 'rgba(255,255,255,0.76)',
-	faint: 'rgba(255,255,255,0.55)',
-	line: 'rgba(255,255,255,0.18)',
-	a1: '#9A8BFF',
-	a2: '#5CC4FF',
-	track: 'rgba(255,255,255,0.12)',
-	card: 'rgba(255,255,255,0.07)',
-	ghost: 'rgba(255,255,255,0.04)',
-	dark: true,
+	base: '#14134D',
+	blobs: ['rgba(53,51,204,0.95)', 'rgba(116,70,255,0.55)'],
+	a1: '#A194FF',
+	a2: '#6FD0FF',
 };
+
+export const MARK = MARK_GRADIENT;
+
+/* Kept for older imports. */
+export const DARK = NAVY_W;

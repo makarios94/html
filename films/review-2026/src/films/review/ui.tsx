@@ -51,7 +51,7 @@ export const Words: React.FC<{text: string; t: number; at: number; size: number;
 				const hit = accentWords.includes(w.replace(/[.,:]/g, ''));
 				return (
 					<span key={i} style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: 0.1 * size, marginBottom: -0.1 * size}}>
-						<span style={{display: 'inline-block', transform: `translateY(${((1 - p) * 0.9 * size).toFixed(2)}px)`, color: hit && accent ? accent : color}}>
+						<span style={{display: 'inline-block', transform: `translateY(${((1 - p) * 1.15 * size).toFixed(2)}px)`, color: hit && accent ? accent : color}}>
 							{w}
 							{i < words.length - 1 ? '\u00A0' : ''}
 						</span>

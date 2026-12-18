@@ -172,7 +172,7 @@ export const AIUse: Chart = ({t, w, u, W}) => {
 						</Small>
 						<div style={{position: 'absolute', left: 0, right: 0, top: 62 * u, height: 2 * u, background: W.line, opacity: p}} />
 						<div style={{position: 'absolute', left: x0, top: 63 * u - 2 * u, width: x1 - x0, height: 6 * u, marginTop: -2 * u, background: W.a2, opacity: 0.5}} />
-						<div style={{position: 'absolute', left: x0 - 11 * u, top: 52 * u, width: 22 * u, height: 22 * u, borderRadius: 11 * u, border: `${4 * u}px solid ${W.faint}`, background: W.dark ? '#151A38' : '#FBFBFD', boxSizing: 'border-box', opacity: p}} />
+						<div style={{position: 'absolute', left: x0 - 11 * u, top: 52 * u, width: 22 * u, height: 22 * u, borderRadius: 11 * u, border: `${4 * u}px solid ${W.faint}`, background: W.base, boxSizing: 'border-box', opacity: p}} />
 						<Num size={26 * u} color={W.faint} weight={700} style={{position: 'absolute', left: x0, top: 82 * u, transform: 'translateX(-50%)', opacity: p}}>
 							{r.avg}
 						</Num>
@@ -231,10 +231,8 @@ export const Teams: Chart = ({t, w, u, W}) => {
 			<div
 				style={{
 					marginTop: 34 * u,
-					padding: `${24 * u}px ${30 * u}px`,
-					borderRadius: 18 * u,
-					background: W.card,
-					border: `${1.5 * u}px solid ${W.line}`,
+					padding: `${24 * u}px 0 0`,
+					borderTop: `${2 * u}px solid ${W.line}`,
 					display: 'flex',
 					alignItems: 'center',
 					justifyContent: 'space-between',
@@ -404,7 +402,7 @@ export const Stall: Chart = ({t, w, u, W}) => {
 					);
 				})}
 				<div style={{display: 'flex', alignItems: 'center', gap: 14 * u, marginTop: 16 * u, marginLeft: labelW, ...rise(t, 104, 10 * u)}}>
-					<span style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 30 * u, color: W.dark ? '#0B0D26' : '#fff', background: W.a2, borderRadius: 8 * u, padding: `${4 * u}px ${12 * u}px`, ...LINING}}>{'\u2212'}17%</span>
+					<span style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 30 * u, color: W.dark ? W.base : '#fff', background: W.a2, borderRadius: 8 * u, padding: `${4 * u}px ${12 * u}px`, ...LINING}}>{'\u2212'}17%</span>
 					<Small size={22 * u} color={W.muted}>
 						deals, year on year
 					</Small>

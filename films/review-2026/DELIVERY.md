@@ -1,13 +1,19 @@
 # 2026 in review: delivery note
 
-Three music-led motion films, one per part of the "2026 in Review" content plan (December 2026). Each one plays like the
-carousel it comes from: a cover, one page per finding with its chart, a "What it means" line and the source, and a close.
+Three music-led motion films, one per part of the "2026 in Review" content plan (December 2026).
+
+v02 (after feedback: "boxed", no fluidity, end card off):
+- No more cards, page labels, progress bar or "Part 1 of 3". Each finding is its own colour world (purple, lavender,
+  navy, night, white) that floods in as liquid from a different edge, while the last one drifts up and softens away.
+- The ground is always moving: slow liquid blobs drift behind every scene, and the content pushes in gently.
+- New ending: the AssetLink mark forms out of liquid. Drops stream in, melt together, set into the six bars, a ring
+  ripples out, the wordmark resolves and the gradient keeps flowing inside the mark. No tagline, no URL, no teaser.
 
 | Film | Length | World | Files |
 |---|---|---|---|
-| Part 1, What worked | 32 s | Light | `final/review_worked_{4x5,9x16}_v01.mp4` |
-| Part 2, What didn't work | 32 s | Navy | `final/review_didnt_{4x5,9x16}_v01.mp4` |
-| Part 3, What's catching on | 40 s | Night gradient | `final/review_catching_{4x5,9x16}_v01.mp4` |
+| Part 1, What worked | 32 s | Light | `final/review_worked_{4x5,9x16}_v02.mp4` |
+| Part 2, What didn't work | 32 s | Navy | `final/review_didnt_{4x5,9x16}_v02.mp4` |
+| Part 3, What's catching on | 40 s | Night gradient | `final/review_catching_{4x5,9x16}_v02.mp4` |
 
 Covers: `final/*_cover_{4x5,9x16}.png`. 30 fps, H.264, -14 LUFS, true peak under -1 dBTP.
 
@@ -70,5 +76,4 @@ No caption files: there is no voiceover.
 
 ## Please confirm
 
-- Is the end card OK with `assetlink.ai` and the tagline "Know who, why and when."?
-- Should the posts name the research firms in the caption as well as on screen? They are on screen now.
+- The ending carries the logo only. Should a URL or a "Part 2 next week" line return anywhere (caption only, for example)?
