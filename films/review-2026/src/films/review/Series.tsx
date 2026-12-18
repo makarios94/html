@@ -1,23 +1,26 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {ease, FilmProps, FilmShell, Grain, Music, prog, Sfx, Show, useLayout} from '../../kit';
-import {Flood, Ground} from './liquid';
+import {ease, FilmProps, FilmShell, Music, prog, Sfx, Show, useLayout} from '../../kit';
+import {Ground, Rise} from './liquid';
 import {LiquidLogo} from './LiquidLogo';
 import {FONTS, GLYPHS, LINING, MARK_GRADIENT, SERIF, theme} from './theme';
-import {DISPLAY, rise, Serif, Small, Words} from './ui';
+import {Caps, DISPLAY, rise, Small, Words} from './ui';
 import {World} from './world';
 
 /** 30 fps at 120 BPM: a beat is 15 frames, a bar 60. */
 export const BAR = 60;
 export const COVER = 2 * BAR;
-export const FINDING = 4 * BAR;
+export const FINDING = 5 * BAR;
 export const CLOSE = 2 * BAR;
 /** When the chart starts inside a finding. */
 export const CHART_AT = 22;
-export const TAKE_AT = 2 * BAR;
+/** The chart hands over to "What it means" here (2.75 bars in), leaving 4.5 s to read it. */
+export const TAKE_AT = 165;
+/** Charts were timed for a slower build; this plays them a little faster. */
+const CHART_SPEED = 1.25;
 /** The liquid flood starts this many frames before a scene's downbeat and covers the frame just after it. */
-const LEAD = 24;
-const FLOOD = 28;
+const LEAD = 22;
+const FLOOD = 26;
 
 export type ChartProps = {t: number; w: number; u: number; W: World; vertical: boolean};
 export type Chart = React.FC<ChartProps>;
@@ -26,6 +29,8 @@ export type Finding = {
 	headline: string;
 	accent?: string[];
 	takeaway: string;
+	/** The phrase in the takeaway that carries it, highlighted. */
+	emph: string;
 	source: string;
 	Chart: Chart;
 	/** This finding's colour world. */
@@ -46,21 +51,51 @@ export type Series = {
 
 export const seriesLength = (s: Series) => COVER + s.findings.length * FINDING + CLOSE;
 
-/** Where each flood springs from, so no two transitions look alike. */
-const ORIGINS: [number, number][] = [
-	[0.95, 1.08],
-	[0.02, -0.04],
-	[1.06, 0.42],
-	[0.12, 1.06],
-	[0.55, -0.08],
-];
 
-/** Content drifts up and softens as the next flood rises over it. */
+/** Content lifts away as the next scene rises under it (no blur, no fade: everything stays sharp). */
 const useLeave = (next: number) => {
 	const frame = useCurrentFrame();
-	const {u} = useLayout();
-	const p = prog(frame, next - LEAD, FLOOD, ease.in);
-	return {transform: `translateY(${-p * 70 * u}px) scale(${1 - p * 0.04})`, filter: p > 0.01 ? `blur(${p * 8 * u}px)` : undefined, opacity: 1 - p * 0.5};
+	const {height} = useLayout();
+	const p = prog(frame, next - LEAD, FLOOD, ease.inOut);
+	return {transform: `translateY(${(-p * height * 0.2).toFixed(2)}px)`};
+};
+
+/** "What it means": its own moment, large, with the phrase that carries it highlighted. */
+const Meaning: React.FC<{f: Finding; t: number; u: number; vertical: boolean}> = ({f, t, u, vertical}) => {
+	const W = f.world;
+	const k = f.takeaway.indexOf(f.emph);
+	const before = k >= 0 ? f.takeaway.slice(0, k) : f.takeaway;
+	const after = k >= 0 ? f.takeaway.slice(k + f.emph.length) : '';
+	const bar = prog(t, TAKE_AT, 20, ease.out);
+	const mark = prog(t, TAKE_AT + 30, 26, ease.inOut);
+	const size = (vertical ? 60 : 54) * u;
+	return (
+		<div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+			<div style={{display: 'flex', alignItems: 'center', gap: 18 * u, ...rise(t, TAKE_AT, 10 * u)}}>
+				<div style={{width: 72 * u * bar, height: 7 * u, borderRadius: 3 * u, background: `linear-gradient(90deg, ${MARK_GRADIENT[0]}, ${MARK_GRADIENT[1]})`}} />
+				<Caps size={27 * u} color={W.a2}>
+					What it means
+				</Caps>
+			</div>
+			<div style={{fontFamily: SERIF, fontWeight: 400, fontSize: size, lineHeight: 1.24, color: W.ink, marginTop: 30 * u, letterSpacing: '-0.005em', ...rise(t, TAKE_AT + 6, 26 * u, 24)}}>
+				{before}
+				<span
+					style={{
+						fontWeight: 600,
+						color: 'transparent',
+						backgroundImage: `linear-gradient(90deg, ${W.a2} 0%, ${W.a2} ${(mark * 100).toFixed(1)}%, ${W.ink} ${(mark * 100 + 0.01).toFixed(2)}%, ${W.ink} 100%)`,
+						WebkitBackgroundClip: 'text',
+						backgroundClip: 'text',
+						WebkitBoxDecorationBreak: 'clone',
+						boxDecorationBreak: 'clone',
+					}}
+				>
+					{f.emph}
+				</span>
+				{after}
+			</div>
+		</div>
+	);
 };
 
 const FindingScene: React.FC<{s: Series; i: number}> = ({s, i}) => {
@@ -73,8 +108,7 @@ const FindingScene: React.FC<{s: Series; i: number}> = ({s, i}) => {
 	const ct = t - CHART_AT;
 	const leave = useLeave(start + FINDING);
 	const headSize = (isVertical ? 76 : 78) * u;
-	// a slow push the whole time, so no frame is ever still
-	const push = 1 + Math.max(0, t) * 0.00012;
+	const out = prog(t, TAKE_AT - 12, 18, ease.inOut);
 	return (
 		<AbsoluteFill>
 			<Ground W={W} seed={`f${s.part}${i}`} />
@@ -88,24 +122,24 @@ const FindingScene: React.FC<{s: Series; i: number}> = ({s, i}) => {
 						height: inner.h - 10 * u,
 						display: 'flex',
 						flexDirection: 'column',
-						transform: `scale(${push})`,
-						transformOrigin: '50% 40%',
 					}}
 				>
 					<Words text={f.headline} t={t} at={0} size={headSize} color={W.ink} accent={W.a2} accentWords={f.accent} u={u} />
-					<div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0}}>
-						<f.Chart t={ct} w={inner.w} u={u} W={W} vertical={isVertical} />
+					<div style={{flex: 1, position: 'relative', minHeight: 0}}>
+						{out < 1 ? (
+							<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 1 - out, transform: `translateY(${(-out * 40 * u).toFixed(2)}px)`}}>
+								<f.Chart t={ct * CHART_SPEED} w={inner.w} u={u} W={W} vertical={isVertical} />
+							</div>
+						) : null}
+						{t >= TAKE_AT - 2 ? <Meaning f={f} t={t} u={u} vertical={isVertical} /> : null}
 					</div>
-					<Serif size={(isVertical ? 40 : 38) * u} color={W.ink} style={{...rise(t, TAKE_AT, 18 * u, 22), fontStyle: 'italic'}}>
-						{f.takeaway}
-					</Serif>
-					<Small size={19 * u} color={W.faint} weight={400} style={{marginTop: 18 * u, ...rise(t, TAKE_AT + 14, 8 * u)}}>
-						{f.source}
+					<Small size={20 * u} color={W.faint} weight={400} style={{marginTop: 18 * u, ...rise(t, CHART_AT + 20, 8 * u)}}>
+						Source: {f.source}
 					</Small>
 				</div>
 			</AbsoluteFill>
 			{(f.cues ?? []).map((c, k) => (
-				<Sfx key={k} name={c.name} at={start + CHART_AT + c.at} volume={c.volume ?? 0.2} pitch={c.pitch ?? 1} />
+				<Sfx key={k} name={c.name} at={start + CHART_AT + Math.round(c.at / CHART_SPEED)} volume={c.volume ?? 0.2} pitch={c.pitch ?? 1} />
 			))}
 		</AbsoluteFill>
 	);
@@ -123,13 +157,6 @@ const Cover: React.FC<{s: Series}> = ({s}) => {
 		<AbsoluteFill>
 			<Ground W={W} seed={`c${s.part}`} />
 			<AbsoluteFill style={leave}>
-				<svg width="0" height="0" style={{position: 'absolute'}}>
-					<filter id={`cw${s.part}`}>
-						<feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves={2} seed={7} result="n" />
-						<feOffset in="n" dx={frame * 2} dy={0} result="no" />
-						<feDisplacementMap in="SourceGraphic" in2="no" scale={2.5 * u} xChannelSelector="R" yChannelSelector="G" />
-					</filter>
-				</svg>
 				<div
 					style={{
 						position: 'absolute',
@@ -140,8 +167,6 @@ const Cover: React.FC<{s: Series}> = ({s}) => {
 						display: 'flex',
 						flexDirection: 'column',
 						justifyContent: 'center',
-						transform: `scale(${1 + frame * 0.0005})`,
-						transformOrigin: 'left center',
 					}}
 				>
 					<div
@@ -158,7 +183,6 @@ const Cover: React.FC<{s: Series}> = ({s}) => {
 							WebkitBackgroundClip: 'text',
 							backgroundClip: 'text',
 							color: 'transparent',
-							filter: `url(#cw${s.part})`,
 							...LINING,
 						}}
 					>
@@ -217,23 +241,22 @@ export const makeSeriesFilm = (s: Series): React.FC<FilmProps> => {
 					const start = COVER + i * FINDING;
 					return (
 						<Show key={i} from={start - LEAD} to={start + FINDING + 6} tail={20} z={i + 1}>
-							<Flood at={start - LEAD} dur={FLOOD} origin={ORIGINS[i % ORIGINS.length]} seed={`fl${s.part}${i}`}>
+							<Rise at={start - LEAD} dur={FLOOD}>
 								<FindingScene s={s} i={i} />
-							</Flood>
+							</Rise>
 						</Show>
 					);
 				})}
 				<Show from={closeAt - LEAD} to={total} z={n + 2}>
-					<Flood at={closeAt - LEAD} dur={FLOOD} origin={ORIGINS[n % ORIGINS.length]} seed={`fle${s.part}`}>
+					<Rise at={closeAt - LEAD} dur={FLOOD}>
 						<Ending s={s} at={closeAt} />
-					</Flood>
+					</Rise>
 				</Show>
 				{[...s.findings.map((_, i) => COVER + i * FINDING), closeAt].map((at, k) => (
 					<Sfx key={`w${k}`} name="whoosh" at={at - LEAD + 2} volume={0.16} pitch={0.9 + k * 0.05} />
 				))}
 				<Sfx name="swell" at={closeAt + 40} volume={0.22} />
 				<Sfx name="chime" at={closeAt + 40} volume={0.26} />
-				<Grain opacity={0.035} />
 				<Music src={s.music} volume={0.9} fadeOut={24} />
 			</FilmShell>
 		);

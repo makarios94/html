@@ -63,3 +63,36 @@ export const Flood: React.FC<{at: number; dur?: number; origin: [number, number]
 	const r = far * 1.25 * p;
 	return <AbsoluteFill style={{clipPath: `path('${blobPath(ox, oy, r, frame, seed, 0.14 * (1 - p * 0.6))}')`}}>{children}</AbsoluteFill>;
 };
+
+/**
+ * The transition: the next scene rises like a water line, its top edge a soft meniscus that flattens as it lands,
+ * with one thin line of the mark gradient riding the edge. Clean and precise, no wobble.
+ */
+export const Rise: React.FC<{at: number; dur?: number; children: React.ReactNode}> = ({at, dur = 26, children}) => {
+	const frame = useCurrentFrame();
+	const {width: W, height: H, u} = useLayout();
+	const p = prog(frame, at, dur, ease.inOut);
+	if (p <= 0) return null;
+	if (p >= 1) return <AbsoluteFill>{children}</AbsoluteFill>;
+	const y = H * (1 - p);
+	const A = H * 0.1 * Math.sin(Math.PI * p);
+	const cx = W * 0.44;
+	const edge = `M -20 ${y.toFixed(1)} Q ${cx.toFixed(1)} ${(y - 2 * A).toFixed(1)} ${W + 20} ${y.toFixed(1)}`;
+	const shape = `${edge} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`;
+	return (
+		<AbsoluteFill>
+			<AbsoluteFill style={{clipPath: `path('${shape}')`}}>
+				<AbsoluteFill style={{transform: `translateY(${((1 - p) * H * 0.14).toFixed(2)}px)`}}>{children}</AbsoluteFill>
+			</AbsoluteFill>
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+				<defs>
+					<linearGradient id={`rise${at}`} x1="0" x2="1" y1="0" y2="0">
+						<stop offset="0" stopColor="#7446FF" />
+						<stop offset="1" stopColor="#22A4F6" />
+					</linearGradient>
+				</defs>
+				<path d={edge} fill="none" stroke={`url(#rise${at})`} strokeWidth={5 * u} opacity={Math.sin(Math.PI * p)} />
+			</svg>
+		</AbsoluteFill>
+	);
+};

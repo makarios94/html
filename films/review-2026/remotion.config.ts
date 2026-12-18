@@ -9,3 +9,8 @@ Config.setEntryPoint('src/index.ts');
 // new_project.py appends a setBrowserExecutable line here if the bundled headless browser cannot be downloaded.
 
 Config.setBrowserExecutable(String.raw`/usr/bin/google-chrome`);
+// Crisp type and band-free gradients: high-quality H.264 (default CRF 18 smeared both at ~2 Mbps).
+if (!process.argv.some((a) => a.startsWith('--codec=') && a !== '--codec=h264')) {
+	Config.setCrf(12);
+	Config.setX264Preset('slow');
+}

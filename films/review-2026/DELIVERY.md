@@ -2,18 +2,21 @@
 
 Three music-led motion films, one per part of the "2026 in Review" content plan (December 2026).
 
-v02 (after feedback: "boxed", no fluidity, end card off):
-- No more cards, page labels, progress bar or "Part 1 of 3". Each finding is its own colour world (purple, lavender,
-  navy, night, white) that floods in as liquid from a different edge, while the last one drifts up and softens away.
-- The ground is always moving: slow liquid blobs drift behind every scene, and the content pushes in gently.
-- New ending: the AssetLink mark forms out of liquid. Drops stream in, melt together, set into the six bars, a ring
-  ripples out, the wordmark resolves and the gradient keeps flowing inside the mark. No tagline, no URL, no teaser.
+v03 (after feedback: not crisp, transitions tacky, "What it means" should stand out):
+- Crisper picture: encoded at high quality (CRF 12, slow preset; v02 was about 2 Mbps). Grain, blur-outs and scale
+  pushes on type are gone, so text stays sharp on every frame.
+- One clean transition: the next colour world rises like a water line with a soft curved edge and a thin mark-gradient
+  line riding it, while the scene above lifts away. No wobbling blobs.
+- "What it means" is its own beat: the chart steps aside, the takeaway comes in large under a "What it means" label,
+  and its key phrase lights up in the highlight colour. Takeaways use the plan's full wording (house-rule fixes only).
+- Findings run 10 s each so the chart and the takeaway both get time to read. The music was recut on bar lines to fit.
+- The liquid logo ending is unchanged.
 
 | Film | Length | World | Files |
 |---|---|---|---|
-| Part 1, What worked | 32 s | Light | `final/review_worked_{4x5,9x16}_v02.mp4` |
-| Part 2, What didn't work | 32 s | Navy | `final/review_didnt_{4x5,9x16}_v02.mp4` |
-| Part 3, What's catching on | 40 s | Night gradient | `final/review_catching_{4x5,9x16}_v02.mp4` |
+| Part 1, What worked | 38 s | Light | `final/review_worked_{4x5,9x16}_v03.mp4` |
+| Part 2, What didn't work | 38 s | Navy | `final/review_didnt_{4x5,9x16}_v03.mp4` |
+| Part 3, What's catching on | 48 s | Night gradient | `final/review_catching_{4x5,9x16}_v03.mp4` |
 
 Covers: `final/*_cover_{4x5,9x16}.png`. 30 fps, H.264, -14 LUFS, true peak under -1 dBTP.
 
@@ -41,7 +44,7 @@ Covers: `final/*_cover_{4x5,9x16}.png`. 30 fps, H.264, -14 LUFS, true peak under
   - Part 1, finding 1 takeaway → "Firms recruiting these advisors compete with independence as well as with each other."
   - Part 1, finding 3 → "More and more, the advisor is a team."
   - Part 2, finding 1 → "...have to give them reasons to stay."
-- Takeaways were shortened to fit the screen. The numbers and sources are as written in the plan.
+- Takeaways keep the plan's wording apart from the rewrites above. The numbers and sources are as written in the plan.
 - "47% all other deals" on Part 3, finding 4 is 100% minus DeVoe's 53%.
 
 ## Stand-ins (please swap when you can)
