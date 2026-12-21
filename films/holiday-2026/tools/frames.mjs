@@ -24,8 +24,9 @@ const composition = await selectComposition({serveUrl, id: compId, inputProps: {
 const from = Number(opts.from ?? 0);
 const to = Number(opts.to ?? composition.durationInFrames - 1);
 for (let f = from; f <= to; f++) {
-	const out = path.join(outdir, `f${String(f).padStart(5, '0')}.jpeg`);
-	await renderStill({serveUrl, composition, frame: f, output: out, inputProps: {}, imageFormat: 'jpeg', jpegQuality: Number(opts.quality ?? 95), overwrite: true, puppeteerInstance: browser});
+	const ext = opts.png ? 'png' : 'jpeg';
+	const out = path.join(outdir, `f${String(f).padStart(5, '0')}.${ext}`);
+	await renderStill({serveUrl, composition, frame: f, output: out, inputProps: {}, imageFormat: opts.png ? 'png' : 'jpeg', ...(opts.png ? {} : {jpegQuality: Number(opts.quality ?? 95)}), overwrite: true, puppeteerInstance: browser});
 	if (f % 60 === 0) console.log('frame', f);
 }
 await browser.close({silent: true});
