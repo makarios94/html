@@ -57,25 +57,8 @@ Covers: `final/*_cover_{4x5,9x16}.png`. 30 fps, H.264, -14 LUFS, true peak under
 
 ## Post copy
 
-**Part 1:** 2026 in review, part 1: what worked. Advisors leaving the four largest wirehouses most often went independent.
-AI tools that firms provided raised satisfaction. Advisors who work in teams were happier. Sources: Diamond Consultants,
-J.D. Power.
-Alt text: Animated charts. 46% of advisors leaving the four largest wirehouses in H1 2026 went independent. Active AI
-use reached 73% of employee advisors. 40% of employee advisors work in a team.
-
-**Part 2:** 2026 in review, part 2: what didn't work. Employee advisors' satisfaction trailed independents' by 56 points.
-RIA deals fell 17% in Q3, ending seven record quarters. 35% of advisors plan to retire within 10 years. Sources: J.D.
-Power, Diamond Consultants, DeVoe & Company, ECHELON Partners, Cerulli Associates.
-Alt text: Animated charts. Satisfaction of 632 vs 688 out of 1,000. 77 RIA deals in Q3 2026, down from 93. 72% of
-trainees leave before becoming established.
-
-**Part 3:** 2026 in review, part 3: what's catching on for 2027. AI to grow, private markets, minority stakes and
-consolidators taking more of the deals. Sources: Cerulli Associates, Vista Equity Partners, ECHELON Partners, DeVoe &
-Company.
-Alt text: Animated charts. 73% of RIAs plan to hire junior advisors. About $2 trillion expected into private markets.
-7 of 10 private equity deals were minority stakes. Consolidators did 53% of RIA deals.
-
-No caption files: there is no voiceover.
+Full captions for each film (LinkedIn long, Instagram short) and alt text are in `CAPTIONS.md`. Every number in them
+matches the content plan and the charts on screen. No subtitle files: there is no voiceover.
 
 ## Please confirm
 
