@@ -5,13 +5,17 @@ The CEO asked for something simpler than the earlier holiday films, so these are
 template:
 
 - **Christmas:** dark navy, soft snow, one line and a subline, then the AssetLink mark forms out of liquid below.
-- **New Year (v03):** light ground, a big 2026 whose last digit turns to 7 through a water line, "Happy New Year"
-  under it, and the mark forming small at the foot of the frame as a sign-off.
+- **New Year (v04), two pages:**
+  1. Light ground with slanted brand-gradient bars drifting round the edges. 2026 turns to 2027 through a water
+     line, with a small burst of bars as the 7 lands. Then "Happy New Year" and "From all of us at AssetLink", with
+     AssetLink in the brand gradient.
+  2. A liquid wipe rises into a dark page. Gradient threads draw in from the edges and meet at the centre, the
+     drops run along them and form the mark, the threads pull back, and two thin rings keep turning round the logo.
 
 | Film | Line | Subline | Weather | Files |
 |---|---|---|---|---|
 | Christmas | Merry Christmas | Wishing you a peaceful holiday season. | Soft snow | `final/greeting_christmas_{4x5,9x16}_v01.mp4` |
-| New Year | 2026 turns to 2027, then Happy New Year | From all of us at AssetLink | Light ground, water-line digit turn | `final/greeting_new_year_{4x5,9x16}_v03.mp4` |
+| New Year | 2026 turns to 2027, then Happy New Year | From all of us at AssetLink | Two pages: greeting, then logo page | `final/greeting_new_year_{4x5,9x16}_v04.mp4` |
 
 Covers: `final/greeting_*_cover_{4x5,9x16}.png`.
 
@@ -24,8 +28,9 @@ Christmas:
 - 7 s: the liquid gathers and the mark locks at 9 s, on the music's last chord; ASSETLINK resolves under it.
 - 9 to 12 s: hold on the greeting and the mark while the chord rings out.
 
-New Year: 2026 on frame 0; the 6 turns to 7 at 1.6 to 2.6 s with a ripple; "Happy New Year" at 3 s and "From all of us at AssetLink" at 4 s; the mark gathers
-at 7 s and locks at 9 s on the last chord.
+New Year: 2026 on frame 0; the 6 turns to 7 at 1.2 to 2.2 s; "Happy New Year" at 2.4 s; "From all of us at
+AssetLink" at 3.3 s; held to 6.3 s; the logo page rises at 6.3 s; threads at 6.9 s; the mark locks at 9 s on the last
+chord and holds with the turning rings to 12 s.
 
 ## Sound
 
@@ -39,8 +44,9 @@ Alt text: "Merry Christmas" in white on a deep navy background with soft falling
 out of liquid below it.
 
 **New Year:** Happy New Year from all of us at AssetLink. Wishing you a healthy and happy 2027.
-Alt text: "2026" on a soft light background; the 6 turns into a blue 7 through a rising water line, "Happy New Year"
-appears below, and the AssetLink logo forms out of liquid at the bottom.
+Alt text: "2026" on a soft light background with drifting blue bars; the 6 turns into a blue 7, then "Happy New Year,
+from all of us at AssetLink" appears. A dark page rises, glowing threads meet in the centre and the AssetLink logo
+forms out of liquid.
 
 ## Stand-ins
 
