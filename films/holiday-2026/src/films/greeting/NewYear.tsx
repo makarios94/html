@@ -106,6 +106,8 @@ export const NewYearFilm: React.FC<FilmProps> = (props) => {
 					<Year size={size} />
 					<div style={{height: 26 * u}} />
 					<Letters text="Happy New Year" at={GREET} size={(isVertical ? 96 : 90) * u} style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: NAVY, lineHeight: 1.1}} />
+					<div style={{height: 30 * u}} />
+					<Letters text="From all of us at AssetLink" at={GREET + 34} step={0.7} size={(isVertical ? 38 : 36) * u} style={{fontFamily: theme.fonts.body, fontWeight: 400, color: 'rgba(21,26,56,0.72)', letterSpacing: '0.01em'}} />
 				</div>
 			</AbsoluteFill>
 			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: (isVertical ? 330 : 120) * u}}>
