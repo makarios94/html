@@ -39,14 +39,50 @@ Two new ElevenLabs tracks (eleven_music_v2_5, 80 BPM, instrumental), 195 credits
 
 ## Post copy
 
-**Christmas:** Merry Christmas from all of us at AssetLink. Wishing you a joyful holiday season.
-Alt text: "Merry Christmas" in white on a deep navy background with soft falling snow, then the AssetLink logo forms
-out of liquid below it.
+The videos have no voiceover, so there are no subtitle files: everything is on screen. Each film has a LinkedIn
+caption, an Instagram caption and alt text.
 
-**New Year:** Happy New Year from all of us at AssetLink. Wishing you a healthy and happy 2027.
-Alt text: "2026" on a soft light background with drifting blue bars; the 6 turns into a blue 7, then "Happy New Year,
-from all of us at AssetLink" appears. A dark page rises, glowing threads meet in the centre and the AssetLink logo
-forms out of liquid.
+### Christmas (`final/greeting_christmas_*_v02.mp4`)
+
+**LinkedIn**
+
+> Merry Christmas from all of us at AssetLink.
+>
+> Thank you to the advisors, firms and partners we worked with this year. Wishing you and your families a joyful
+> holiday season and time to rest with the people who matter most.
+>
+> #MerryChristmas #HappyHolidays #WealthManagement
+
+**Instagram**
+
+> Merry Christmas from all of us at AssetLink 🎄
+> Wishing you a joyful holiday season.
+>
+> #MerryChristmas #HappyHolidays
+
+**Alt text:** "Merry Christmas" in white on a deep navy background with soft falling snow, then the AssetLink logo
+forms out of liquid below it.
+
+### New Year (`final/greeting_new_year_*_v04.mp4`)
+
+**LinkedIn**
+
+> Happy New Year from all of us at AssetLink.
+>
+> Thank you for a year of good conversations and hard work together. Here's to a healthy, happy and successful 2027.
+>
+> #HappyNewYear #2027 #WealthManagement
+
+**Instagram**
+
+> 2026 ➜ 2027 ✨
+> Happy New Year from all of us at AssetLink.
+>
+> #HappyNewYear #2027
+
+**Alt text:** "2026" on a soft light background with drifting blue bars; the 6 turns into a blue 7, then "Happy New
+Year, from all of us at AssetLink" appears. A dark page rises, glowing threads meet in the centre and the AssetLink
+logo forms out of liquid.
 
 ## Stand-ins
 
