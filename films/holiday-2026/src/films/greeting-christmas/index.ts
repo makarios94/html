@@ -10,7 +10,7 @@ export const film: FilmDef = {
 	aspects: ['4x5', '9x16'],
 	Component: makeGreeting({
 		line: 'Merry Christmas',
-		sub: 'Wishing you a peaceful holiday season.',
+		sub: 'Wishing you a joyful holiday season.',
 		weather: 'snow',
 		music: 'films/greeting-christmas/music.wav',
 		logoAt: 212,

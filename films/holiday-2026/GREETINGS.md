@@ -14,7 +14,7 @@ template:
 
 | Film | Line | Subline | Weather | Files |
 |---|---|---|---|---|
-| Christmas | Merry Christmas | Wishing you a peaceful holiday season. | Soft snow | `final/greeting_christmas_{4x5,9x16}_v01.mp4` |
+| Christmas | Merry Christmas | Wishing you a joyful holiday season. | Soft snow | `final/greeting_christmas_{4x5,9x16}_v02.mp4` |
 | New Year | 2026 turns to 2027, then Happy New Year | From all of us at AssetLink | Two pages: greeting, then logo page | `final/greeting_new_year_{4x5,9x16}_v04.mp4` |
 
 Covers: `final/greeting_*_cover_{4x5,9x16}.png`.
@@ -39,7 +39,7 @@ Two new ElevenLabs tracks (eleven_music_v2_5, 80 BPM, instrumental), 195 credits
 
 ## Post copy
 
-**Christmas:** Merry Christmas from all of us at AssetLink. Wishing you a peaceful holiday season.
+**Christmas:** Merry Christmas from all of us at AssetLink. Wishing you a joyful holiday season.
 Alt text: "Merry Christmas" in white on a deep navy background with soft falling snow, then the AssetLink logo forms
 out of liquid below it.
 
